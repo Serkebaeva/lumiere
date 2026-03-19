@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière · Master Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-pale:#F5EDD6;
+  --black:#0A0A0A;--dark:#111111;--dark2:#1A1A1A;--dark3:#242424;--dark4:#2E2E2E;
+  --gray:#888;--gray-light:#CCCCCC;--white:#FAFAF8;
+  --green:#4CAF84;--red:#E05555;--amber:#E09C35;--blue:#5B9BD5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Jost',sans-serif;background:var(--dark);color:var(--white);font-weight:300;line-height:1.6;overflow-x:hidden;}
+
+/* ── LOGIN ── */
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:var(--black);background-image:radial-gradient(ellipse at 50% 40%,rgba(201,168,76,0.06) 0%,transparent 65%);}
+.login-box{width:100%;max-width:380px;padding:20px;}
+.login-logo{font-family:Cormorant Garamond,serif;font-size:32px;font-weight:300;
+  letter-spacing:5px;color:var(--gold);text-transform:uppercase;text-align:center;margin-bottom:4px;}
+.login-logo span{font-style:italic;color:var(--white);}
+.login-sub{text-align:center;font-size:10px;letter-spacing:3px;color:var(--gray);
+  text-transform:uppercase;margin-bottom:48px;}
+.master-select-grid{display:grid;grid-template-columns:1fr;gap:2px;margin-bottom:24px;}
+.master-select-btn{
+  padding:14px 20px;background:var(--dark2);border:1px solid rgba(201,168,76,0.15);
+  color:var(--white);cursor:pointer;font-family:'Jost',sans-serif;font-size:14px;
+  text-align:left;transition:all 0.2s;display:flex;align-items:center;gap:14px;
+}
+.master-select-btn:hover{border-color:var(--gold);background:rgba(201,168,76,0.05);}
+.master-select-btn.selected{border-color:var(--gold);background:rgba(201,168,76,0.08);}
+.master-avatar{width:38px;height:38px;border-radius:50%;background:var(--dark3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:Cormorant Garamond,serif;font-size:15px;color:var(--gold);flex-shrink:0;}
+.master-info-small{flex:1;}
+.master-info-name{font-size:14px;letter-spacing:0.3px;}
+.master-info-role{font-size:11px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.form-group{margin-bottom:18px;}
+.form-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:7px;}
+.form-input{width:100%;padding:13px 15px;background:var(--dark2);border:1px solid rgba(201,168,76,0.2);
+  color:var(--white);font-family:'Jost',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s;}
+.form-input:focus{border-color:var(--gold);}
+.btn-login{width:100%;padding:15px;background:var(--gold);color:var(--black);border:none;
+  font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  cursor:pointer;transition:background 0.2s;margin-top:8px;}
+.btn-login:hover{background:var(--gold-light);}
+.login-error{font-size:12px;color:var(--red);text-align:center;min-height:18px;margin-bottom:12px;letter-spacing:0.5px;}
+.login-hint{text-align:center;font-size:11px;color:rgba(136,136,136,0.4);margin-top:16px;}
+
+/* ── APP SHELL ── */
+#masterApp{display:none;}
+.app-header{
+  background:var(--black);border-bottom:1px solid rgba(201,168,76,0.12);
+  padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+}
+.header-logo{font-family:Cormorant Garamond,serif;font-size:20px;font-weight:300;
+  letter-spacing:3px;color:var(--gold);text-transform:uppercase;}
+.header-logo span{font-style:italic;color:var(--white);}
+.header-master{display:flex;align-items:center;gap:12px;}
+.header-master-name{font-size:13px;letter-spacing:0.5px;}
+.header-master-role{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);}
+.header-actions{display:flex;align-items:center;gap:16px;}
+.notif-btn{
+  position:relative;background:none;border:1px solid rgba(201,168,76,0.2);
+  width:38px;height:38px;cursor:pointer;color:var(--gray);font-size:16px;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+}
+.notif-btn:hover{border-color:var(--gold);color:var(--gold);}
+.notif-count{position:absolute;top:-5px;right:-5px;background:var(--red);
+  color:var(--white);font-size:9px;font-weight:500;width:16px;height:16px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Jost',sans-serif;}
+.vacation-toggle{
+  display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1px;
+  color:var(--gray);cursor:pointer;padding:8px 14px;
+  border:1px solid rgba(201,168,76,0.2);transition:all 0.2s;background:none;
+  font-family:'Jost',sans-serif;text-transform:uppercase;
+}
+.vacation-toggle:hover{border-color:var(--gold);color:var(--gold);}
+.vacation-toggle.on{background:rgba(224,85,85,0.1);border-color:var(--red);color:var(--red);}
+.vac-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;transition:background 0.2s;}
+.vacation-toggle.on .vac-dot{background:var(--red);}
+.btn-signout{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gray);background:none;border:none;cursor:pointer;font-family:'Jost',sans-serif;}
+.btn-signout:hover{color:var(--gold);}
+
+/* ── TABS ── */
+.app-tabs{display:flex;gap:0;border-bottom:1px solid rgba(201,168,76,0.1);
+  padding:0 32px;background:var(--black);}
+.app-tab{font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  padding:14px 20px;background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--gray);cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.15s;
+  position:relative;}
+.app-tab:hover{color:var(--gray-light);}
+.app-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-badge{position:absolute;top:8px;right:6px;background:var(--amber);color:var(--black);
+  font-size:9px;padding:1px 5px;border-radius:8px;font-weight:500;}
+
+/* ── MAIN ── */
+.app-main{max-width:1100px;margin:0 auto;padding:32px 32px;}
+
+/* VACATION BANNER */
+.vacation-banner{
+  background:rgba(224,85,85,0.08);border:1px solid rgba(224,85,85,0.3);
+  padding:16px 24px;margin-bottom:28px;display:none;
+  align-items:center;gap:16px;
+}
+.vacation-banner.show{display:flex;}
+.vac-banner-icon{font-size:24px;flex-shrink:0;}
+.vac-banner-text{flex:1;}
+.vac-banner-title{font-size:14px;color:var(--red);margin-bottom:2px;}
+.vac-banner-sub{font-size:12px;color:var(--gray);}
+.vac-banner-end{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--red);background:none;border:1px solid rgba(224,85,85,0.4);
+  padding:8px 16px;cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.2s;}
+.vac-banner-end:hover{background:rgba(224,85,85,0.1);}
+
+/* PENDING SECTION */
+.pending-section{margin-bottom:36px;}
+.section-heading{font-family:Cormorant Garamond,serif;font-size:22px;font-weight:300;
+  margin-bottom:20px;display:flex;align-items:baseline;gap:12px;}
+.section-heading em{font-style:italic;color:var(--gold);}
+.section-count{font-size:12px;color:var(--gray);letter-spacing:1px;font-family:'Jost',sans-serif;}
+
+/* BOOKING CARDS */
+.booking-cards{display:flex;flex-direction:column;gap:2px;}
+.booking-card{background:var(--dark2);padding:20px 24px;display:grid;
+  grid-template-columns:80px 1fr auto;gap:16px;align-items:center;
+  border-left:3px solid transparent;transition:background 0.15s;}
+.booking-card:hover{background:var(--dark3);}
+.booking-card.pending{border-left-color:var(--amber);}
+.booking-card.confirmed{border-left-color:var(--green);}
+.booking-card.cancelled{border-left-color:var(--red);opacity:0.6;}
+.booking-card.completed{border-left-color:rgba(201,168,76,0.4);}
+.bc-time{font-family:Cormorant Garamond,serif;font-size:28px;font-weight:300;
+  color:var(--gold);line-height:1;}
+.bc-date{font-size:10px;color:var(--gray);letter-spacing:0.5px;margin-top:4px;}
+.bc-info{}
+.bc-client{font-size:14px;letter-spacing:0.3px;margin-bottom:3px;}
+.bc-service{font-size:12px;color:var(--gold-light);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+.bc-notes{font-size:12px;color:var(--gray);font-style:italic;}
+.bc-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
+.btn-confirm{
+  padding:9px 18px;background:rgba(76,175,132,0.12);border:1px solid var(--green);
+  color:var(--green);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.2s;
+}
+.btn-confirm:hover{background:rgba(76,175,132,0.25);}
+.btn-deny{
+  padding:9px 18px;background:rgba(224,85,85,0.08);border:1px solid var(--red);
+  color:var(--red);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.2s;
+}
+.btn-deny:hover{background:rgba(224,85,85,0.2);}
+.badge{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;display:inline-block;}
+.badge-confirmed{background:rgba(76,175,132,0.12);color:var(--green);}
+.badge-cancelled{background:rgba(224,85,85,0.12);color:var(--red);}
+.badge-pending{background:rgba(224,156,53,0.12);color:var(--amber);}
+.badge-completed{background:rgba(201,168,76,0.1);color:var(--gold-light);}
+
+/* DENY MODAL */
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,0.8);align-items:center;justify-content:center;padding:20px;}
+.modal-backdrop.open{display:flex;}
+.modal{background:var(--dark2);padding:40px;max-width:460px;width:100%;
+  border:1px solid rgba(201,168,76,0.2);position:relative;}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;
+  color:var(--gray);font-size:22px;cursor:pointer;}
+.modal-close:hover{color:var(--gold);}
+.modal-title{font-family:Cormorant Garamond,serif;font-size:26px;font-weight:300;margin-bottom:6px;}
+.modal-subtitle{font-size:12px;color:var(--gray);letter-spacing:1px;margin-bottom:28px;}
+.modal-booking-info{background:var(--dark3);padding:14px 18px;margin-bottom:24px;
+  border-left:2px solid var(--amber);}
+.modal-booking-info p{font-size:13px;color:var(--gray-light);margin-bottom:3px;}
+.modal-booking-info p:last-child{margin-bottom:0;}
+.modal-booking-info strong{color:var(--gold);font-weight:400;}
+.reason-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;}
+.reason-btn{
+  padding:11px 14px;background:var(--dark3);border:1px solid rgba(255,255,255,0.06);
+  color:var(--gray);font-size:12px;letter-spacing:0.5px;cursor:pointer;
+  font-family:'Jost',sans-serif;text-align:left;transition:all 0.15s;
+}
+.reason-btn:hover,.reason-btn.selected{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.06);}
+.modal-textarea{width:100%;padding:12px 14px;background:var(--dark3);
+  border:1px solid rgba(201,168,76,0.2);color:var(--white);font-family:'Jost',sans-serif;
+  font-size:13px;outline:none;resize:vertical;min-height:80px;transition:border-color 0.2s;
+  margin-bottom:6px;}
+.modal-textarea:focus{border-color:var(--gold);}
+.modal-textarea-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gray);display:block;margin-bottom:8px;}
+.modal-note{font-size:11px;color:var(--gray);margin-bottom:20px;letter-spacing:0.3px;
+  padding:10px 14px;background:rgba(201,168,76,0.05);border-left:1px solid rgba(201,168,76,0.3);}
+.btn-send-deny{width:100%;padding:14px;background:var(--red);color:var(--white);border:none;
+  font-family:'Jost',sans-serif;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;
+  cursor:pointer;transition:background 0.2s;}
+.btn-send-deny:hover{background:#c04040;}
+
+/* NOTIFICATION PANEL */
+.notif-panel{
+  position:fixed;top:64px;right:0;bottom:0;width:340px;
+  background:var(--black);border-left:1px solid rgba(201,168,76,0.12);
+  display:none;flex-direction:column;z-index:49;
+  transform:translateX(100%);transition:transform 0.25s;
+}
+.notif-panel.open{display:flex;transform:translateX(0);}
+.notif-panel-header{padding:20px 20px 16px;border-bottom:1px solid rgba(201,168,76,0.1);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.notif-panel-title{font-family:Cormorant Garamond,serif;font-size:20px;font-weight:300;}
+.notif-panel-title em{font-style:italic;color:var(--gold);}
+.notif-close{background:none;border:none;color:var(--gray);font-size:20px;cursor:pointer;}
+.notif-close:hover{color:var(--gold);}
+.notif-list{flex:1;overflow-y:auto;}
+.notif-item{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.04);}
+.notif-item.unread{background:rgba(201,168,76,0.03);}
+.notif-item-header{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.notif-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.notif-dot.new-booking{background:var(--amber);}
+.notif-dot.system{background:var(--blue);}
+.notif-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);}
+.notif-time{font-size:10px;color:rgba(136,136,136,0.4);margin-left:auto;}
+.notif-text{font-size:13px;color:var(--gray-light);line-height:1.5;}
+.notif-text strong{color:var(--white);font-weight:400;}
+.notif-actions{display:flex;gap:8px;margin-top:10px;}
+.notif-act-btn{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:6px 12px;border:1px solid;cursor:pointer;background:none;
+  font-family:'Jost',sans-serif;transition:all 0.15s;}
+.notif-act-confirm{border-color:var(--green);color:var(--green);}
+.notif-act-confirm:hover{background:rgba(76,175,132,0.12);}
+.notif-act-deny{border-color:var(--red);color:var(--red);}
+.notif-act-deny:hover{background:rgba(224,85,85,0.1);}
+
+/* CALENDAR DAY VIEW */
+.day-nav{display:flex;align-items:center;gap:16px;margin-bottom:24px;}
+.day-nav-btn{background:none;border:1px solid rgba(201,168,76,0.25);color:var(--gold);
+  width:34px;height:34px;cursor:pointer;font-size:16px;font-family:'Jost',sans-serif;transition:all 0.2s;}
+.day-nav-btn:hover{background:rgba(201,168,76,0.08);}
+.day-label{font-family:Cormorant Garamond,serif;font-size:24px;font-weight:300;}
+.day-label em{font-style:italic;color:var(--gold);}
+.today-btn{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:7px 14px;border:1px solid rgba(201,168,76,0.25);background:none;
+  color:var(--gray);cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.2s;}
+.today-btn:hover{border-color:var(--gold);color:var(--gold);}
+.day-grid{display:grid;grid-template-columns:52px 1fr;position:relative;}
+.time-col{display:flex;flex-direction:column;}
+.time-cell{height:64px;display:flex;align-items:center;justify-content:flex-end;
+  padding-right:12px;font-size:11px;color:rgba(136,136,136,0.4);letter-spacing:0.5px;
+  border-top:1px solid rgba(255,255,255,0.05);}
+.sched-col{position:relative;border-left:1px solid rgba(255,255,255,0.05);}
+.hour-row{height:64px;border-top:1px solid rgba(255,255,255,0.05);
+  background-image:linear-gradient(transparent calc(50% - 0.5px),rgba(255,255,255,0.02) calc(50% - 0.5px),rgba(255,255,255,0.02) 50%,transparent 50%);}
+.sched-event{position:absolute;left:6px;right:6px;padding:7px 10px;
+  border-left:3px solid;border-radius:0;cursor:pointer;overflow:hidden;
+  transition:opacity 0.15s;}
+.sched-event:hover{opacity:0.85;}
+.sched-event.pending{background:rgba(224,156,53,0.12);border-color:var(--amber);}
+.sched-event.confirmed{background:rgba(76,175,132,0.1);border-color:var(--green);}
+.sched-event.cancelled{background:rgba(224,85,85,0.07);border-color:var(--red);opacity:0.5;}
+.sched-event.completed{background:rgba(201,168,76,0.07);border-color:rgba(201,168,76,0.4);}
+.ev-time{font-size:10px;opacity:0.7;margin-bottom:2px;}
+.ev-client{font-size:12px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ev-service{font-size:11px;opacity:0.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:32px;}
+.stat-card{background:var(--dark2);padding:20px;border-left:2px solid var(--gold);}
+.stat-num{font-family:Cormorant Garamond,serif;font-size:36px;font-weight:300;color:var(--gold);line-height:1;}
+.stat-lbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);margin-top:6px;}
+
+/* CLIENT NOTIFICATION PREVIEW */
+.client-notif-preview{
+  background:var(--dark2);border:1px solid rgba(201,168,76,0.15);padding:24px;
+  margin-top:16px;position:relative;
+}
+.client-notif-preview::before{content:'CLIENT NOTIFICATION PREVIEW';
+  position:absolute;top:-8px;left:16px;background:var(--dark);
+  padding:0 8px;font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+.notif-sms{background:var(--dark3);border-radius:12px 12px 0 12px;
+  padding:12px 16px;font-size:13px;color:var(--gray-light);line-height:1.6;margin-bottom:12px;}
+.notif-sms strong{color:var(--white);font-weight:400;}
+.notif-email-subject{font-size:11px;color:var(--gray);letter-spacing:1px;margin-bottom:6px;}
+.notif-rebook-btn{display:inline-block;padding:10px 20px;background:var(--gold);
+  color:var(--black);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:8px;}
+
+/* MOBILE */
+@media(max-width:768px){
+  .app-header{padding:0 16px;}
+  .app-tabs{padding:0 16px;}
+  .app-main{padding:20px 16px;}
+  .booking-card{grid-template-columns:1fr;gap:12px;}
+  .bc-actions{justify-content:flex-start;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .notif-panel{width:100%;}
+  .reason-grid{grid-template-columns:1fr;}
+}
+
+  /* ── MASTER FILTERS ── */
+  .mf-row { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center; }
+  .mf-quick { display:flex;gap:4px;flex-wrap:wrap; }
+  .mf-btn {
+    font-size:10px;letter-spacing:1px;text-transform:uppercase;
+    padding:6px 12px;border:1px solid rgba(201,168,76,0.2);
+    background:transparent;color:var(--gray);cursor:pointer;
+    font-family:'Jost',sans-serif;transition:all 0.15s;white-space:nowrap;
+  }
+  .mf-btn:hover { border-color:var(--gold);color:var(--gold); }
+  .mf-btn.mf-active { background:rgba(201,168,76,0.1);border-color:var(--gold);color:var(--gold); }
+  .mf-divider { width:100%;height:1px;background:rgba(255,255,255,0.05);margin:4px 0; }
+  .mf-date { padding:7px 10px;background:var(--dark3);border:1px solid rgba(201,168,76,0.2);
+    color:var(--white);font-family:'Jost',sans-serif;font-size:12px;outline:none;
+    transition:border-color 0.2s;color-scheme:dark; }
+  .mf-date:focus { border-color:var(--gold); }
+  .mf-select {
+    padding:7px 28px 7px 10px;background:var(--dark3);
+    border:1px solid rgba(201,168,76,0.2);color:var(--white);
+    font-family:'Jost',sans-serif;font-size:12px;outline:none;cursor:pointer;
+    appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C9A84C'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 8px center;
+  }
+  .mf-select:focus { border-color:var(--gold); }
+  .mf-label { font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);white-space:nowrap; }
+  .mf-count { font-size:11px;color:var(--gray);letter-spacing:0.5px;margin-left:auto; }
+  .mf-apply { background:var(--gold)!important;color:var(--black)!important;border-color:var(--gold)!important; }
+  .mf-apply:hover { background:var(--gold-light)!important;border-color:var(--gold-light)!important; }
+  .mf-search {
+    flex:1;min-width:160px;padding:7px 12px;background:var(--dark3);
+    border:1px solid rgba(201,168,76,0.2);color:var(--white);
+    font-family:'Jost',sans-serif;font-size:13px;outline:none;
+    transition:border-color 0.2s;
+  }
+  .mf-search:focus { border-color:var(--gold); }
+  .mf-search::placeholder { color:rgba(136,136,136,0.4); }
+
+  /* ══ COLLAPSIBLE FILTER PANEL ══ */
+  .filter-bar {
+    display:flex;align-items:center;gap:12px;margin-bottom:0;flex-wrap:wrap;
+  }
+  .filter-tag {
+    font-size:10px;letter-spacing:1px;padding:4px 10px;
+    background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);
+    color:var(--gold-light);display:inline-flex;align-items:center;gap:6px;
+  }
+  .filter-tag-x {
+    cursor:pointer;opacity:0.6;font-size:12px;line-height:1;
+    background:none;border:none;color:var(--gold);padding:0;
+    font-family:'Jost',sans-serif;
+  }
+  .filter-tag-x:hover { opacity:1; }
+  .filter-result-count {
+    font-size:12px;color:var(--gray);letter-spacing:0.5px;margin-left:auto;
+    white-space:nowrap;
+  }
+  .filter-panel.open { display:block; }
+  @keyframes filterSlide {
+    from { opacity:0;transform:translateY(-6px); }
+    to   { opacity:1;transform:translateY(0); }
+  }
+  .fp-section { margin-bottom:18px; }
+  .fp-section:last-child { margin-bottom:0; }
+  .fp-label {
+    font-size:10px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--gray);margin-bottom:8px;display:block;
+  }
+  .fp-row { display:flex;gap:8px;flex-wrap:wrap;align-items:center; }
+  .fp-divider { border:none;border-top:1px solid rgba(255,255,255,0.05);margin:16px 0; }
+  .fp-quick-btn {
+    font-size:10px;letter-spacing:1px;text-transform:uppercase;
+    padding:6px 12px;border:1px solid rgba(201,168,76,0.2);
+    background:transparent;color:var(--gray);cursor:pointer;
+    font-family:'Jost',sans-serif;transition:all 0.15s;white-space:nowrap;
+  }
+  .fp-quick-btn:hover { border-color:var(--gold);color:var(--gold); }
+  .fp-quick-btn.fp-active { background:rgba(201,168,76,0.1);border-color:var(--gold);color:var(--gold); }
+  .fp-input {
+    padding:8px 12px;background:var(--dark3);border:1px solid rgba(201,168,76,0.2);
+    color:var(--white);font-family:'Jost',sans-serif;font-size:13px;
+    outline:none;transition:border-color 0.2s;
+  }
+  .fp-input:focus { border-color:var(--gold); }
+  .fp-input::placeholder { color:rgba(136,136,136,0.4); }
+  .fp-date {
+    padding:8px 10px;background:var(--dark3);border:1px solid rgba(201,168,76,0.2);
+    color:var(--white);font-family:'Jost',sans-serif;font-size:12px;
+    outline:none;color-scheme:dark;transition:border-color 0.2s;
+  }
+  .fp-date:focus { border-color:var(--gold); }
+  .fp-select {
+    padding:8px 28px 8px 12px;background:var(--dark3);
+    border:1px solid rgba(201,168,76,0.2);color:var(--white);
+    font-family:'Jost',sans-serif;font-size:13px;outline:none;
+    cursor:pointer;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C9A84C'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;
+  }
+  .fp-select:focus { border-color:var(--gold); }
+  .fp-actions { display:flex;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.05); }
+  .fp-apply {
+    padding:10px 24px;background:var(--gold);color:var(--black);
+    border:none;font-family:'Jost',sans-serif;font-size:11px;
+    letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background 0.15s;
+  }
+  .fp-apply:hover { background:var(--gold-light); }
+  .fp-clear {
+    padding:10px 18px;background:transparent;color:var(--gray);
+    border:1px solid rgba(255,255,255,0.1);font-family:'Jost',sans-serif;
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.15s;
+  }
+  .fp-clear:hover { border-color:var(--red);color:var(--red); }
+
+  /* ── FILTER TOGGLE PATTERN ── */
+  .filter-toggle-bar {
+    display:flex;align-items:center;gap:10px;margin-bottom:0;
+  }
+  .filter-toggle-btn {
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+    padding:8px 16px;border:1px solid rgba(201,168,76,0.25);
+    background:transparent;color:var(--gray);cursor:pointer;
+    font-family:'Jost',sans-serif;transition:all 0.2s;
+  }
+  .filter-toggle-btn:hover { border-color:var(--gold);color:var(--gold); }
+  .filter-toggle-btn.open  { border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.07); }
+  .filter-toggle-btn .ftb-icon { font-size:13px;transition:transform 0.2s; }
+  .filter-toggle-btn.open .ftb-icon { transform:rotate(45deg); }
+  .filter-active-badge {
+    font-size:10px;padding:2px 8px;background:var(--gold);color:var(--black);
+    border-radius:10px;font-weight:500;display:none;
+  }
+  .filter-active-badge.visible { display:inline-block; }
+  .filter-panel {
+    display:none;margin-top:12px;margin-bottom:20px;
+    background:var(--dark2);border:1px solid rgba(201,168,76,0.12);
+    padding:16px 18px;
+    animation:filterSlide 0.18s ease;
+  }
+  .filter-panel.open { display:block; }
+  @keyframes filterSlide {
+    from { opacity:0;transform:translateY(-6px); }
+    to   { opacity:1;transform:translateY(0); }
+  }
+  .filter-panel .mf-row { margin-bottom:12px; }
+  .filter-panel .mf-row:last-child { margin-bottom:0; }
+  .filter-panel-footer {
+    display:flex;align-items:center;gap:8px;
+    padding-top:12px;border-top:1px solid rgba(255,255,255,0.05);margin-top:4px;
+  }
+
+  /* ══ FILTER PANEL — unified ══ */
+  .filter-bar{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;}
+  .filter-toggle-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;
+    padding:10px 20px;background:var(--dark2);
+    border:1px solid rgba(201,168,76,0.25);color:var(--gray);
+    cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.2s;
+    white-space:nowrap;
+  }
+  .filter-toggle-btn:hover{border-color:var(--gold);color:var(--gold);}
+  .filter-toggle-btn.open{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.06);}
+  .ft-arrow{font-size:12px;transition:transform 0.22s;display:inline-block;}
+  .filter-toggle-btn.open .ft-arrow{transform:rotate(180deg);}
+  .filter-active-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:none;flex-shrink:0;}
+  .filter-active-dot.show{display:inline-block;}
+  .filter-result-count{font-size:12px;color:var(--gray);letter-spacing:0.5px;}
+  .filter-panel{
+    display:none;background:var(--dark2);
+    border:1px solid rgba(201,168,76,0.15);
+    border-top:2px solid var(--gold);
+    padding:20px 24px;margin-bottom:20px;
+  }
+  .filter-panel.open{display:block;animation:fpSlide 0.18s ease;}
+  @keyframes fpSlide{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+  .fp-section{margin-bottom:16px;}
+  .fp-section:last-of-type{margin-bottom:0;}
+  .fp-section-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:8px;display:block;}
+  .fp-quick{display:flex;gap:6px;flex-wrap:wrap;}
+  .fp-btn{
+    font-size:10px;letter-spacing:1px;text-transform:uppercase;
+    padding:7px 13px;border:1px solid rgba(201,168,76,0.2);
+    background:transparent;color:var(--gray);cursor:pointer;
+    font-family:'Jost',sans-serif;transition:all 0.15s;white-space:nowrap;
+  }
+  .fp-btn:hover,.fp-btn.fp-active{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.08);}
+  .fp-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;}
+  .fp-date{
+    padding:8px 10px;background:var(--dark3);
+    border:1px solid rgba(201,168,76,0.2);color:var(--white);
+    font-family:'Jost',sans-serif;font-size:12px;outline:none;
+    transition:border-color 0.2s;color-scheme:dark;
+  }
+  .fp-date:focus{border-color:var(--gold);}
+  .fp-select{
+    padding:8px 28px 8px 10px;background:var(--dark3);
+    border:1px solid rgba(201,168,76,0.2);color:var(--white);
+    font-family:'Jost',sans-serif;font-size:12px;outline:none;cursor:pointer;
+    appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C9A84C'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 8px center;
+  }
+  .fp-select:focus{border-color:var(--gold);}
+  .fp-input{
+    padding:8px 12px;background:var(--dark3);
+    border:1px solid rgba(201,168,76,0.2);color:var(--white);
+    font-family:'Jost',sans-serif;font-size:13px;outline:none;
+    transition:border-color 0.2s;flex:1;min-width:180px;
+  }
+  .fp-input:focus{border-color:var(--gold);}
+  .fp-input::placeholder{color:rgba(136,136,136,0.4);}
+  .fp-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gray);white-space:nowrap;}
+  .fp-divider{width:100%;height:1px;background:rgba(255,255,255,0.05);margin:12px 0;}
+  .fp-actions{display:flex;gap:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.05);margin-top:8px;}
+  .fp-apply{
+    padding:9px 24px;background:var(--gold);color:var(--black);border:none;
+    font-family:'Jost',sans-serif;font-size:11px;letter-spacing:2px;
+    text-transform:uppercase;cursor:pointer;transition:background 0.15s;
+  }
+  .fp-apply:hover{background:var(--gold-light);}
+  .fp-clear{
+    padding:9px 16px;background:none;border:1px solid rgba(255,255,255,0.1);
+    color:var(--gray);font-family:'Jost',sans-serif;font-size:11px;
+    letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all 0.15s;
+  }
+  .fp-clear:hover{border-color:var(--red);color:var(--red);}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">Lumi<span>ère</span></div>
+    <div class="login-sub">Master Portal</div>
+
+    <div class="master-select-grid" id="masterSelectGrid">
+      <button class="master-select-btn" onclick="selectMaster('anna',this)">
+        <div class="master-avatar">AV</div>
+        <div class="master-info-small">
+          <div class="master-info-name">Anna Volkov</div>
+          <div class="master-info-role">Hair Master</div>
+        </div>
+      </button>
+      <button class="master-select-btn" onclick="selectMaster('maria',this)">
+        <div class="master-avatar">MK</div>
+        <div class="master-info-small">
+          <div class="master-info-name">Maria Kowalska</div>
+          <div class="master-info-role">Beauty Master</div>
+        </div>
+      </button>
+      <button class="master-select-btn" onclick="selectMaster('elena',this)">
+        <div class="master-avatar">EP</div>
+        <div class="master-info-small">
+          <div class="master-info-name">Elena Petrov</div>
+          <div class="master-info-role">Nail Artist</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="masterPassword" type="password" placeholder="••••••••" value="master123">
+    </div>
+    <div class="login-error" id="loginError"></div>
+    <button class="btn-login" onclick="masterLogin()">Sign In</button>
+    <div class="login-hint">Demo password: master123 (any master)</div>
+  </div>
+</div>
+
+<!-- ══ MASTER APP ══ -->
+<div id="masterApp">
+
+  <!-- Header -->
+  <div class="app-header">
+    <div class="header-logo">Lumi<span>ère</span></div>
+    <div class="header-master">
+      <div class="master-avatar" id="headerAvatar" style="width:34px;height:34px;font-size:13px;">AV</div>
+      <div>
+        <div class="header-master-name" id="headerName">Anna Volkov</div>
+        <div class="header-master-role" id="headerRole">Hair Master</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="vacation-toggle" id="vacationBtn" onclick="toggleVacation()">
+        <div class="vac-dot"></div>
+        <span id="vacBtnLabel">Set Vacation</span>
+      </button>
+      <button class="notif-btn" onclick="toggleNotifPanel()" title="Notifications">
+        &#9825;
+        <div class="notif-count" id="notifCount">2</div>
+      </button>
+      <button class="btn-signout" onclick="masterSignout()">↩ Sign out</button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="app-tabs">
+    <button class="app-tab active" onclick="showTab('pending',this)">
+      Pending <div class="tab-badge" id="pendingBadge">2</div>
+    </button>
+    <button class="app-tab" onclick="showTab('schedule',this)">My Schedule</button>
+    <button class="app-tab" onclick="showTab('history',this)">All Bookings</button>
+  </div>
+
+  <!-- Main -->
+  <div class="app-main">
+
+    <!-- Vacation banner -->
+    <div class="vacation-banner" id="vacationBanner">
+      <div class="vac-banner-icon">✦</div>
+      <div class="vac-banner-text">
+        <div class="vac-banner-title">You are currently on vacation</div>
+        <div class="vac-banner-sub">New bookings for your slots are paused. Admin has been notified. Pending requests are held.</div>
+      </div>
+      <button class="vac-banner-end" onclick="toggleVacation()">End Vacation</button>
+    </div>
+
+    <!-- PENDING TAB -->
+    <div id="tab-pending">
+      <div class="pending-section">
+        <div class="section-heading">
+          Awaiting your <em>confirmation</em>
+          <span class="section-count" id="pendingCount"></span>
+        </div>
+        <!-- Pending filter -->
+        <div class="filter-bar">
+          <button class="filter-toggle-btn" id="pendFilterBtn">
+            ⚙ Filters <span class="ft-arrow">▾</span>
+            <span class="filter-active-dot" id="pendActiveDot"></span>
+          </button>
+          <span class="filter-result-count" id="pendFilterCount"></span>
+        </div>
+        <div class="filter-panel" id="pendFilterPanel">
+          <div class="fp-section">
+            <span class="fp-section-label">Quick period</span>
+            <div class="fp-quick">
+              <button class="fp-btn" data-pq="today">Today</button>
+              <button class="fp-btn" data-pq="week">This week</button>
+              <button class="fp-btn" data-pq="month">This month</button>
+              <button class="fp-btn fp-active" data-pq="all">All upcoming</button>
+            </div>
+          </div>
+          <div class="fp-divider"></div>
+          <div class="fp-section">
+            <span class="fp-section-label">Date range &amp; search</span>
+            <div class="fp-row">
+              <span class="fp-label">From</span>
+              <input class="fp-date" type="date" id="pendFrom">
+              <span class="fp-label">To</span>
+              <input class="fp-date" type="date" id="pendTo">
+              <input class="fp-input" type="text" placeholder="Search client or service..." id="pendSearch">
+            </div>
+          </div>
+          <div class="fp-actions">
+            <button class="fp-apply" id="pendApplyBtn">Apply Filters</button>
+            <button class="fp-clear" id="pendClearBtn">Clear All</button>
+          </div>
+        </div>
+        <div class="booking-cards" id="pendingCards"></div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE TAB -->
+    <div id="tab-schedule" style="display:none;">
+      <div class="stats-row" id="scheduleStats"></div>
+
+      <!-- Full calendar toolbar -->
+      <div class="day-nav" style="flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+        <button class="day-nav-btn" onclick="schedNav(-1)">‹</button>
+        <div class="day-label" id="schedDayLabel">Wednesday, <em>18 March 2026</em></div>
+        <button class="day-nav-btn" onclick="schedNav(1)">›</button>
+        <button class="today-btn" onclick="goSchedToday()">Today</button>
+        <!-- View switcher -->
+        <div style="display:flex;gap:2px;margin-left:auto;">
+          <button class="today-btn active-view" id="sv-day"   onclick="setSchedView('day',this)"   style="border-color:var(--gold);color:var(--gold);">Day</button>
+          <button class="today-btn" id="sv-week"  onclick="setSchedView('week',this)">Week</button>
+          <button class="today-btn" id="sv-month" onclick="setSchedView('month',this)">Month</button>
+          <button class="today-btn" id="sv-year"  onclick="setSchedView('year',this)">Year</button>
+        </div>
+        <!-- Jump to date -->
+        <input type="date" id="schedJumpDate" value="2026-03-18"
+          onchange="schedJumpTo(this.value)"
+          style="padding:6px 10px;background:var(--dark2);border:1px solid rgba(201,168,76,0.25);
+                 color:var(--white);font-family:'Jost',sans-serif;font-size:12px;
+                 outline:none;color-scheme:dark;">
+        <!-- Year quick-jump -->
+        <select id="schedYearSelect" onchange="schedJumpYear(this.value)"
+          style="padding:6px 24px 6px 10px;background:var(--dark2);border:1px solid rgba(201,168,76,0.25);
+                 color:var(--white);font-family:'Jost',sans-serif;font-size:12px;outline:none;
+                 appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C9A84C'/%3E%3C/svg%3E");
+                 background-repeat:no-repeat;background-position:right 8px center;">
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+          <option value="2027">2027</option>
+        </select>
+      </div>
+
+      <div id="schedView"></div>
+    </div>
+
+    <!-- HISTORY TAB -->
+    <div id="tab-history" style="display:none;">
+      <div class="section-heading">All <em>bookings</em></div>
+
+      <!-- All bookings filter toggle -->
+      <div class="filter-bar">
+        <button class="filter-toggle-btn" id="histFilterBtn">
+          ⚙ Filters <span class="ft-arrow">▾</span>
+          <span class="filter-active-dot" id="histActiveDot"></span>
+        </button>
+        <span class="filter-result-count" id="histCount"></span>
+      </div>
+      <div class="filter-panel" id="histFilterPanel">
+        <div class="fp-section">
+          <span class="fp-section-label">Quick period</span>
+          <div class="fp-quick">
+            <button class="fp-btn" data-hq="today">Today</button>
+            <button class="fp-btn" data-hq="week">This week</button>
+            <button class="fp-btn" data-hq="month">This month</button>
+            <button class="fp-btn" data-hq="lastmonth">Last month</button>
+            <button class="fp-btn" data-hq="quarter">This quarter</button>
+            <button class="fp-btn" data-hq="year">This year</button>
+            <button class="fp-btn fp-active" data-hq="all">All time</button>
+          </div>
+        </div>
+        <div class="fp-divider"></div>
+        <div class="fp-section">
+          <span class="fp-section-label">Date range</span>
+          <div class="fp-row">
+            <span class="fp-label">From</span>
+            <input class="fp-date" type="date" id="histFrom">
+            <span class="fp-label">To</span>
+            <input class="fp-date" type="date" id="histTo">
+            <select class="fp-select" id="histYear">
+              <option value="all">All Years</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              <option value="2026" selected>2026</option>
+            </select>
+          </div>
+        </div>
+        <div class="fp-divider"></div>
+        <div class="fp-section">
+          <span class="fp-section-label">Narrow by</span>
+          <div class="fp-row">
+            <select class="fp-select" id="histStatus">
+              <option value="all">All Statuses</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <input class="fp-input" type="text" placeholder="Search client or service..." id="histSearch">
+          </div>
+        </div>
+        <div class="fp-actions">
+          <button class="fp-apply" id="histApplyBtn">Apply Filters</button>
+          <button class="fp-clear" id="histClearBtn">Clear All</button>
+        </div>
+      </div>
+
+      <div class="booking-cards" id="historyCards"></div>
+    </div>
+
+  </div><!-- /app-main -->
+</div><!-- /masterApp -->
+
+<!-- Notification panel -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel-header">
+    <div class="notif-panel-title">Notifi<em>cations</em></div>
+    <button class="notif-close" onclick="toggleNotifPanel()">×</button>
+  </div>
+  <div class="notif-list" id="notifList"></div>
+</div>
+
+<!-- Deny modal -->
+<div class="modal-backdrop" id="denyModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeDenyModal()">×</button>
+    <div class="modal-title">Deny Booking</div>
+    <div class="modal-subtitle">Select a reason — the client will be notified</div>
+    <div class="modal-booking-info" id="denyBookingInfo"></div>
+
+    <label class="modal-textarea-label">Quick reason</label>
+    <div class="reason-grid" id="reasonGrid">
+      <button class="reason-btn" onclick="selectReason(this,'On vacation / day off')">On vacation / day off</button>
+      <button class="reason-btn" onclick="selectReason(this,'Fully booked that day')">Fully booked that day</button>
+      <button class="reason-btn" onclick="selectReason(this,'Slot no longer available')">Slot no longer available</button>
+      <button class="reason-btn" onclick="selectReason(this,'Personal emergency')">Personal emergency</button>
+      <button class="reason-btn" onclick="selectReason(this,'Service not available')">Service not available</button>
+      <button class="reason-btn" onclick="selectReason(this,'Other reason')">Other reason</button>
+    </div>
+
+    <label class="modal-textarea-label">Additional message to client (optional)</label>
+    <textarea class="modal-textarea" id="denyNote" placeholder="Add a personal note for the client..."></textarea>
+
+    <div class="modal-note" id="notifPreviewNote"></div>
+
+    <div id="clientNotifPreviewWrap"></div>
+
+    <button class="btn-send-deny" onclick="confirmDeny()">Send Cancellation & Notify Client</button>
+  </div>
+</div>
+
+<script>
+/* ══ SHARED STATE (in production: real-time DB / websockets) ══
+   Here we use a module-level object so master + admin share the same array in memory.
+   In production this is your Supabase/Firebase booking table. */
+
+const MASTERS = {
+  anna:  {name:'Anna Volkov',   role:'Hair Master',   init:'AV', password:'master123'},
+  maria: {name:'Maria Kowalska',role:'Beauty Master',  init:'MK', password:'master123'},
+  elena: {name:'Elena Petrov',  role:'Nail Artist',    init:'EP', password:'master123'},
+};
+
+/* Shared booking store — keyed by id for easy mutation */
+var BOOKINGS = [
+  {id:1, date:'2026-03-18',time:'10:00',dur:120,client:'Julia Nowak',email:'julia@gmail.com',phone:'+48 600 111 001',master:'anna',service:'Balayage',category:'hair',status:'confirmed',notes:'Allergic to ammonia',reason:'',confirmedBy:'master'},
+  {id:2, date:'2026-03-18',time:'11:00',dur:60, client:'Marta Lis',email:'marta@wp.pl',phone:'+48 600 111 002',master:'maria',service:'Lash Lifting',category:'beauty',status:'confirmed',notes:'',reason:'',confirmedBy:'master'},
+  {id:3, date:'2026-03-18',time:'12:00',dur:90, client:'Zofia Dąb',email:'zofia@gmail.com',phone:'+48 600 111 003',master:'elena',service:'Gel Polish',category:'nails',status:'pending',notes:'Prefers nude tones',reason:'',confirmedBy:''},
+  {id:4, date:'2026-03-18',time:'13:30',dur:60, client:'Kasia Wiśniewska',email:'kasia@onet.pl',phone:'+48 600 111 004',master:'anna',service:"Women's Cut",category:'hair',status:'pending',notes:'',reason:'',confirmedBy:''},
+  {id:5, date:'2026-03-18',time:'14:00',dur:60, client:'Agata Maj',email:'agata@gmail.com',phone:'+48 600 111 005',master:'maria',service:'Make-up',category:'beauty',status:'cancelled',notes:'',reason:'Last minute cancel',confirmedBy:'admin'},
+  {id:6, date:'2026-03-18',time:'15:30',dur:30, client:'Dominika Wrona',email:'dominika@wp.pl',phone:'+48 600 111 006',master:'maria',service:'Brow Shaping',category:'beauty',status:'confirmed',notes:'',reason:'',confirmedBy:'master'},
+  {id:7, date:'2026-03-18',time:'15:30',dur:60, client:'Ewa Król',email:'ewa@gmail.com',phone:'+48 600 111 007',master:'elena',service:'Classic Pedicure',category:'nails',status:'confirmed',notes:'',reason:'',confirmedBy:'master'},
+  {id:8, date:'2026-03-18',time:'17:00',dur:45, client:'Ewa Kowalczyk',email:'ewa.k@gmail.com',phone:'+48 600 111 008',master:'anna',service:'Blow-dry',category:'hair',status:'confirmed',notes:'',reason:'',confirmedBy:'master'},
+  {id:9, date:'2026-03-19',time:'10:00',dur:90, client:'Anna Kowalczyk',email:'anna.k@gmail.com',phone:'+48 600 222 001',master:'anna',service:'Full Tint',category:'hair',status:'pending',notes:'',reason:'',confirmedBy:''},
+  {id:10,date:'2026-03-19',time:'11:00',dur:60, client:'Beata Nowak',email:'beata@onet.pl',phone:'+48 600 222 002',master:'maria',service:'Lash Extensions',category:'beauty',status:'confirmed',notes:'',reason:'',confirmedBy:'master'},
+  {id:11,date:'2026-03-20',time:'09:00',dur:90, client:'Celina Ptak',email:'celina@gmail.com',phone:'+48 600 222 003',master:'elena',service:'Gel Extension',category:'nails',status:'confirmed',notes:'Long almond shape',reason:'',confirmedBy:'master'},
+  {id:12,date:'2026-02-28',time:'10:00',dur:120,client:'Julia Nowak',email:'julia@gmail.com',phone:'+48 600 111 001',master:'anna',service:'Balayage',category:'hair',status:'completed',notes:'',reason:'',confirmedBy:'master'},
+  {id:13,date:'2026-02-25',time:'14:00',dur:60, client:'Kasia Wiśniewska',email:'kasia@onet.pl',phone:'+48 600 111 004',master:'anna',service:'Highlights',category:'hair',status:'completed',notes:'',reason:'',confirmedBy:'master'},
+];
+
+var currentMaster = null;
+var onVacation = false;
+var selectedMasterKey = null;
+var pendingDenyId = null;
+var pendingDenyReason = '';
+var schedDate  = new Date(2026,2,18);
+var schedView  = 'day';
+var SCHED_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var SCHED_DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var SCHED_DAYS_S = ['Mo','Tu','We','Th','Fr','Sa','Su'];
+
+/* ── LOGIN ── */
+function selectMaster(key, btn){
+  selectedMasterKey = key;
+  document.querySelectorAll('.master-select-btn').forEach(function(b){ b.classList.remove('selected'); });
+  btn.classList.add('selected');
+}
+
+function masterLogin(){
+  var err = document.getElementById('loginError');
+  if(!selectedMasterKey){ err.textContent = 'Please select your profile first.'; return; }
+  var pass = document.getElementById('masterPassword').value;
+  var m = MASTERS[selectedMasterKey];
+  if(pass !== m.password){ err.textContent = 'Incorrect password.'; setTimeout(function(){ err.textContent=''; },3000); return; }
+  currentMaster = selectedMasterKey;
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('masterApp').style.display = 'block';
+  document.getElementById('headerAvatar').textContent = m.init;
+  document.getElementById('headerName').textContent = m.name;
+  document.getElementById('headerRole').textContent = m.role;
+  initMasterApp();
+}
+
+document.getElementById('masterPassword').addEventListener('keydown', function(e){ if(e.key==='Enter') masterLogin(); });
+
+function masterSignout(){
+  currentMaster = null; onVacation = false; selectedMasterKey = null;
+  document.getElementById('masterApp').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.querySelectorAll('.master-select-btn').forEach(function(b){ b.classList.remove('selected'); });
+  document.getElementById('masterPassword').value = '';
+}
+
+/* ── INIT ── */
+function initMasterApp(){
+  renderPending();
+  renderSchedule();
+  renderHistory();
+  renderNotifications();
+  renderScheduleStats();
+}
+
+/* ── TABS ── */
+function showTab(tab, btn){
+  ['pending','schedule','history'].forEach(function(t){
+    document.getElementById('tab-'+t).style.display = t===tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.app-tab').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+}
+
+/* ── MY BOOKINGS ── */
+function myBookings(statusFilter){
+  return BOOKINGS.filter(function(b){
+    if(b.master !== currentMaster) return false;
+    if(statusFilter && b.status !== statusFilter) return false;
+    return true;
+  });
+}
+
+/* ── FILTER PANEL ENGINE ── */
+function fpToggle(btnId, panelId){
+  var btn   = document.getElementById(btnId);
+  var panel = document.getElementById(panelId);
+  if(!btn||!panel) return;
+  var open = panel.classList.toggle('open');
+  btn.classList.toggle('open', open);
+}
+
+function fpDot(dotId, active){
+  var d = document.getElementById(dotId);
+  if(d) d.classList.toggle('show', active);
+}
+
+function fpQuickRange(preset){
+  var t = masterToday(), from='', to='';
+  if(preset==='today'){ from=to=masterFmt(t); }
+  else if(preset==='week'){ var m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7));var s=new Date(m);s.setDate(m.getDate()+6);from=masterFmt(m);to=masterFmt(s); }
+  else if(preset==='month'){ from=masterFmt(new Date(t.getFullYear(),t.getMonth(),1));to=masterFmt(new Date(t.getFullYear(),t.getMonth()+1,0)); }
+  else if(preset==='lastmonth'){ from=masterFmt(new Date(t.getFullYear(),t.getMonth()-1,1));to=masterFmt(new Date(t.getFullYear(),t.getMonth(),0)); }
+  else if(preset==='quarter'){ var qs=Math.floor(t.getMonth()/3)*3;from=masterFmt(new Date(t.getFullYear(),qs,1));to=masterFmt(new Date(t.getFullYear(),qs+3,0)); }
+  else if(preset==='year'){ from=t.getFullYear()+'-01-01';to=t.getFullYear()+'-12-31'; }
+  return {from:from, to:to};
+}
+
+function masterToday(){ return new Date(2026,2,18); }
+function masterFmt(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+/* ── PENDING ── */
+var pendDateFrom='', pendDateTo='', pendSearchVal='';
+
+function applyPendingFilters(){
+  pendDateFrom = (document.getElementById('pendFrom')||{}).value||'';
+  pendDateTo   = (document.getElementById('pendTo')||{}).value||'';
+  pendSearchVal= ((document.getElementById('pendSearch')||{}).value||'').toLowerCase();
+  fpDot('pendActiveDot', pendDateFrom||pendDateTo||pendSearchVal);
+  renderPending();
+}
+
+function clearPendingFilters(){
+  pendDateFrom=''; pendDateTo=''; pendSearchVal='';
+  ['pendFrom','pendTo','pendSearch'].forEach(function(id){ var e=document.getElementById(id);if(e)e.value=''; });
+  document.querySelectorAll('#pendFilterPanel .fp-btn').forEach(function(b){ b.classList.remove('fp-active'); });
+  document.querySelectorAll('#pendFilterPanel .fp-btn').forEach(function(b){ if(b.dataset.pq==='all')b.classList.add('fp-active'); });
+  fpDot('pendActiveDot',false);
+  renderPending();
+}
+
+/* ── HISTORY ── */
+var histDateFrom='', histDateTo='', histStatusFilter='all', histSearchVal='';
+
+function applyHistoryFilters(){
+  histDateFrom    = (document.getElementById('histFrom')||{}).value||'';
+  histDateTo      = (document.getElementById('histTo')||{}).value||'';
+  var yrEl        = document.getElementById('histYear');
+  if(yrEl && yrEl.value!=='all'){ histDateFrom=yrEl.value+'-01-01'; histDateTo=yrEl.value+'-12-31'; }
+  histStatusFilter= (document.getElementById('histStatus')||{}).value||'all';
+  histSearchVal   = ((document.getElementById('histSearch')||{}).value||'').toLowerCase();
+  var active = histDateFrom||histDateTo||histStatusFilter!=='all'||histSearchVal;
+  fpDot('histActiveDot', !!active);
+  renderHistory();
+}
+
+function clearHistoryFilters(){
+  histDateFrom=''; histDateTo=''; histStatusFilter='all'; histSearchVal='';
+  ['histFrom','histTo','histSearch'].forEach(function(id){ var e=document.getElementById(id);if(e)e.value=''; });
+  var yr=document.getElementById('histYear');if(yr)yr.value='all';
+  var st=document.getElementById('histStatus');if(st)st.value='all';
+  document.querySelectorAll('#histFilterPanel .fp-btn').forEach(function(b){ b.classList.remove('fp-active'); });
+  document.querySelectorAll('#histFilterPanel .fp-btn').forEach(function(b){ if(b.dataset.hq==='all')b.classList.add('fp-active'); });
+  fpDot('histActiveDot',false);
+  renderHistory();
+}
+
+function renderHistory(){
+  var done = myBookings().filter(function(b){
+    if(histDateFrom && b.date<histDateFrom) return false;
+    if(histDateTo   && b.date>histDateTo)   return false;
+    if(histStatusFilter!=='all' && b.status!==histStatusFilter) return false;
+    if(histSearchVal && !b.client.toLowerCase().includes(histSearchVal) && !b.service.toLowerCase().includes(histSearchVal)) return false;
+    return true;
+  }).sort(function(a,b){
+    var order={pending:0,confirmed:1,completed:2,cancelled:3};
+    if(order[a.status]!==order[b.status]) return order[a.status]-order[b.status];
+    return b.date.localeCompare(a.date)||b.time.localeCompare(a.time);
+  });
+  var cnt=document.getElementById('histCount');
+  if(cnt) cnt.textContent=done.length+' record'+(done.length!==1?'s':'');
+  document.getElementById('historyCards').innerHTML=done.length?done.map(function(b){
+    return '<div class="booking-card '+b.status+'">'
+      +'<div><div class="bc-time">'+b.time+'</div><div class="bc-date">'+b.date+'</div></div>'
+      +'<div class="bc-info">'
+      +'<div class="bc-client">'+b.client+'</div>'
+      +'<div class="bc-service">'+b.service+'</div>'
+      +(b.reason?'<div class="bc-notes">Reason: '+b.reason+'</div>':'')
+      +'</div>'
+      +'<div class="bc-actions"><span class="badge badge-'+b.status+'">'+b.status+'</span>'
+      +(b.confirmedBy?'<span style="font-size:10px;color:var(--gray);margin-left:8px;">by '+b.confirmedBy+'</span>':'')
+      +'</div></div>';
+  }).join(''):'<div style="padding:32px 0;color:var(--gray);font-size:14px;">No bookings found for the selected filters.</div>';
+}
+
+/* ── EVENT DELEGATION — filter panels ── */
+document.addEventListener('DOMContentLoaded', function(){
+  /* Toggle buttons */
+  var pendBtn = document.getElementById('pendFilterBtn');
+  var histBtn = document.getElementById('histFilterBtn');
+  if(pendBtn) pendBtn.addEventListener('click', function(){ fpToggle('pendFilterBtn','pendFilterPanel'); });
+  if(histBtn) histBtn.addEventListener('click', function(){ fpToggle('histFilterBtn','histFilterPanel'); });
+
+  /* Apply / Clear buttons */
+  var pApply = document.getElementById('pendApplyBtn');
+  var pClear = document.getElementById('pendClearBtn');
+  var hApply = document.getElementById('histApplyBtn');
+  var hClear = document.getElementById('histClearBtn');
+  if(pApply) pApply.addEventListener('click', applyPendingFilters);
+  if(pClear) pClear.addEventListener('click', clearPendingFilters);
+  if(hApply) hApply.addEventListener('click', applyHistoryFilters);
+  if(hClear) hClear.addEventListener('click', clearHistoryFilters);
+
+  /* Quick-date preset buttons — event delegation */
+  document.addEventListener('click', function(e){
+    var pqBtn = e.target.closest('[data-pq]');
+    if(pqBtn){
+      document.querySelectorAll('#pendFilterPanel .fp-btn').forEach(function(b){ b.classList.remove('fp-active'); });
+      pqBtn.classList.add('fp-active');
+      var r = fpQuickRange(pqBtn.dataset.pq);
+      var pf=document.getElementById('pendFrom'), pt=document.getElementById('pendTo');
+      if(pf) pf.value=r.from; if(pt) pt.value=r.to;
+      applyPendingFilters();
+    }
+    var hqBtn = e.target.closest('[data-hq]');
+    if(hqBtn){
+      document.querySelectorAll('#histFilterPanel .fp-btn').forEach(function(b){ b.classList.remove('fp-active'); });
+      hqBtn.classList.add('fp-active');
+      var r2 = fpQuickRange(hqBtn.dataset.hq);
+      var hf=document.getElementById('histFrom'), ht=document.getElementById('histTo');
+      if(hf) hf.value=r2.from; if(ht) ht.value=r2.to;
+      /* reset year select when using quick range */
+      var yr=document.getElementById('histYear'); if(yr) yr.value='all';
+      applyHistoryFilters();
+    }
+  });
+
+  /* Year select for history */
+  var hyrEl = document.getElementById('histYear');
+  if(hyrEl) hyrEl.addEventListener('change', function(){
+    if(this.value!=='all'){
+      var hf=document.getElementById('histFrom'),ht=document.getElementById('histTo');
+      if(hf) hf.value=this.value+'-01-01'; if(ht) ht.value=this.value+'-12-31';
+      document.querySelectorAll('#histFilterPanel .fp-btn').forEach(function(b){ b.classList.remove('fp-active'); });
+    }
+    applyHistoryFilters();
+  });
+});
+
+/* ── NOTIFICATIONS ── */
+var NOTIFICATIONS = [
+  {type:'new-booking', text:'<strong>Kasia Wiśniewska</strong> booked Women\'s Cut on 18 Mar at 13:30. Awaiting your confirmation.', time:'2h ago', unread:true},
+  {type:'new-booking', text:'<strong>Anna Kowalczyk</strong> booked Full Tint on 19 Mar at 10:00. Awaiting your confirmation.', time:'5h ago', unread:true},
+  {type:'system',      text:'Admin confirmed <strong>Julia Nowak</strong> for Balayage on 18 Mar at 10:00 on your behalf.', time:'yesterday', unread:false},
+];
+
+function addNotification(n){
+  NOTIFICATIONS.unshift(n);
+  renderNotifications();
+}
+
+function renderNotifications(){
+  var unread = NOTIFICATIONS.filter(function(n){ return n.unread; }).length;
+  var cnt = document.getElementById('notifCount');
+  cnt.textContent = unread;
+  cnt.style.display = unread > 0 ? 'flex' : 'none';
+
+  document.getElementById('notifList').innerHTML = NOTIFICATIONS.map(function(n, i){
+    var actBtns = '';
+    if(n.type==='new-booking' && n.unread){
+      /* find matching pending booking by text */
+      var match = BOOKINGS.find(function(b){ return b.status==='pending' && b.master===currentMaster && n.text.indexOf(b.client)>-1; });
+      if(match){
+        actBtns = '<div class="notif-actions">'
+          +'<button class="notif-act-btn notif-act-confirm" onclick="confirmBooking('+match.id+');NOTIFICATIONS['+i+'].unread=false;renderNotifications();">Confirm</button>'
+          +'<button class="notif-act-btn notif-act-deny" onclick="openDenyModal('+match.id+')">Deny</button>'
+          +'</div>';
+      }
+    }
+    return '<div class="notif-item'+(n.unread?' unread':'')+'">'
+      + '<div class="notif-item-header">'
+      +   '<div class="notif-dot '+n.type+'"></div>'
+      +   '<span class="notif-tag">'+( n.type==='new-booking'?'New Booking':'System')+'</span>'
+      +   '<span class="notif-time">'+n.time+'</span>'
+      + '</div>'
+      + '<div class="notif-text">'+n.text+'</div>'
+      + actBtns
+      + '</div>';
+  }).join('');
+}
+
+function toggleNotifPanel(){
+  var p = document.getElementById('notifPanel');
+  p.classList.toggle('open');
+  /* mark all read when opened */
+  if(p.classList.contains('open')){
+    NOTIFICATIONS.forEach(function(n){ n.unread=false; });
+    renderNotifications();
+  }
+}
+
+/* ── VACATION ── */
+function toggleVacation(){
+  onVacation = !onVacation;
+  var btn   = document.getElementById('vacationBtn');
+  var label = document.getElementById('vacBtnLabel');
+  var banner= document.getElementById('vacationBanner');
+  btn.classList.toggle('on', onVacation);
+  label.textContent = onVacation ? 'On Vacation' : 'Set Vacation';
+  banner.classList.toggle('show', onVacation);
+  if(onVacation){
+    addNotification({type:'system',
+      text:'You set your status to <strong>On Vacation</strong>. Admin and clients have been notified. Pending bookings are on hold.',
+      time:'just now', unread:false});
+  } else {
+    addNotification({type:'system',
+      text:'Vacation mode ended. Your slots are open again. Held bookings are now pending your confirmation.',
+      time:'just now', unread:false});
+  }
+}
+/* event delegation for calendar clicks */
+document.addEventListener('click', function(e){
+  var pill = e.target.closest('.sched-month-pill');
+  if(pill && pill.dataset.date) schedJumpDay(pill.dataset.date);
+  var dayCell = e.target.closest('[data-jumpday]');
+  if(dayCell && dayCell.dataset.jumpday) schedJumpDay(dayCell.dataset.jumpday);
+});
+
+
+/* ══ FILTER PANEL HELPERS ══ */
+
+
+function setFilterTag(containerId, key, label, clearFn){
+  var c=document.getElementById(containerId);
+  if(!c) return;
+  /* remove existing tag for same key */
+  var old=c.querySelector('[data-fkey="'+key+'"]');
+  if(old) old.remove();
+  if(!label) return;
+  var tag=document.createElement('span');
+  tag.className='filter-tag'; tag.dataset.fkey=key;
+  tag.innerHTML=label+'<button class="filter-tag-x" onclick="'+clearFn+'">×</button>';
+  c.appendChild(tag);
+}
+
+function clearFilterTags(containerId){
+  var c=document.getElementById(containerId);
+  if(c) c.innerHTML='';
+}
+
+function setResultCount(id, n, noun){
+  var el=document.getElementById(id);
+  if(el) el.textContent=n+' '+(noun||'result')+(n!==1?'s':'');
+}
+</script>
+</body>
+</html>

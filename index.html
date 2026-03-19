@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière Salon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5EDD6;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --dark3: #242424;
+    --gray: #888;
+    --gray-light: #CCCCCC;
+    --white: #FAFAF8;
+    --marble: #F0EDE8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 70px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 300; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase;
+    cursor: pointer;
+  }
+  .nav-logo span { font-style: italic; color: var(--white); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray-light); text-decoration: none;
+    transition: color 0.2s; cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .lang-switcher { display: flex; gap: 8px; }
+  .lang-btn {
+    font-size: 11px; letter-spacing: 1px; padding: 4px 10px;
+    border: 1px solid rgba(201,168,76,0.3); background: transparent;
+    color: var(--gray); cursor: pointer; transition: all 0.2s;
+    font-family: 'Jost', sans-serif;
+  }
+  .lang-btn.active, .lang-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .nav-right { display: flex; align-items: center; gap: 20px; }
+  .btn-book-nav {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 10px 22px; border: 1px solid var(--gold);
+    background: transparent; color: var(--gold);
+    cursor: pointer; transition: all 0.2s; font-family: 'Jost', sans-serif;
+  }
+  .btn-book-nav:hover { background: var(--gold); color: var(--black); }
+
+  /* ── HAMBURGER ── */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 24px; height: 1px; background: var(--gold); display: block; transition: all 0.3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 70px; left: 0; right: 0; z-index: 99;
+    background: rgba(10,10,10,0.98); padding: 20px 24px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    flex-direction: column; gap: 0;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray-light); text-decoration: none; padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+
+  /* ── SECTIONS ── */
+  section { min-height: 100vh; padding: 120px 40px 80px; max-width: 1200px; margin: 0 auto; }
+  section.full { max-width: none; padding: 120px 0 80px; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 120px 40px 80px; max-width: none; position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse at 50% 60%, rgba(201,168,76,0.08) 0%, transparent 70%),
+                linear-gradient(180deg, #0A0A0A 0%, #111111 100%);
+  }
+  .hero-line {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 1px; height: 120px; background: linear-gradient(180deg, transparent, var(--gold), transparent);
+    top: 15%; opacity: 0.4;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-tag {
+    font-size: 11px; letter-spacing: 4px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 24px; display: block;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300; line-height: 1.05; letter-spacing: 2px;
+    margin-bottom: 28px;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 15px; color: var(--gray); letter-spacing: 1px;
+    margin-bottom: 48px; max-width: 420px; margin-left: auto; margin-right: auto;
+  }
+  .hero-actions { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 16px 40px; background: var(--gold); color: var(--black);
+    border: none; cursor: pointer; font-family: 'Jost', sans-serif;
+    font-weight: 400; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-outline {
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 16px 40px; background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25); cursor: pointer;
+    font-family: 'Jost', sans-serif; font-weight: 400; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── SECTION HEADER ── */
+  .section-tag {
+    font-size: 11px; letter-spacing: 4px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 16px; display: block;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 64px); font-weight: 300;
+    line-height: 1.1; margin-bottom: 16px;
+  }
+  h2 em { font-style: italic; color: var(--gold); }
+  .section-desc { color: var(--gray); font-size: 15px; max-width: 520px; margin-bottom: 60px; }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-text { }
+  .about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 40px; }
+  .fact {
+    background: var(--dark2); padding: 28px 24px;
+    border-left: 2px solid var(--gold);
+  }
+  .fact-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 42px;
+    font-weight: 300; color: var(--gold); line-height: 1; margin-bottom: 4px;
+  }
+  .fact-label { font-size: 12px; letter-spacing: 1.5px; color: var(--gray); text-transform: uppercase; }
+
+  /* ── MASTERS ── */
+  .masters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 0; }
+  .master-card {
+    background: var(--dark2); overflow: hidden; cursor: pointer;
+    transition: transform 0.3s; position: relative;
+  }
+  .master-card:hover { transform: translateY(-4px); }
+  .master-photo {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--dark3);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .master-initials {
+    font-family: 'Cormorant Garamond', serif; font-size: 64px;
+    font-weight: 300; color: var(--gold); opacity: 0.3;
+  }
+  .master-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    padding: 32px 24px 20px;
+  }
+  .master-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 24px;
+    font-weight: 400; margin-bottom: 4px;
+  }
+  .master-role { font-size: 12px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+  .master-info { padding: 24px; }
+  .master-services { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .service-tag {
+    font-size: 11px; letter-spacing: 1px; padding: 5px 12px;
+    border: 1px solid rgba(201,168,76,0.3); color: var(--gold-light);
+    text-transform: uppercase;
+  }
+  .master-socials { display: flex; gap: 12px; }
+  .social-link {
+    font-size: 11px; letter-spacing: 1.5px; color: var(--gray);
+    text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s; cursor: pointer;
+  }
+  .social-link:hover { color: var(--gold); }
+
+  /* ── GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 2px; margin-top: 0;
+  }
+  .gallery-item {
+    background: var(--dark3); overflow: hidden; position: relative;
+    cursor: pointer;
+  }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item img-placeholder {
+    display: block; width: 100%; aspect-ratio: 1;
+    background: var(--dark3);
+  }
+  .gallery-inner {
+    width: 100%; aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--dark3) 0%, var(--dark2) 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    transition: transform 0.4s;
+  }
+  .gallery-item:nth-child(1) .gallery-inner { aspect-ratio: auto; height: 100%; }
+  .gallery-item:hover .gallery-inner { transform: scale(1.03); }
+  .gallery-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    padding: 24px 16px 12px;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-light); opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-label { opacity: 1; }
+  .gallery-placeholder-icon {
+    font-family: 'Cormorant Garamond', serif; font-size: 32px;
+    color: rgba(201,168,76,0.15); letter-spacing: 2px;
+  }
+
+  /* ── CALENDAR ── */
+  #calendar { background: var(--dark); }
+  .calendar-wrap { max-width: 1200px; margin: 0 auto; padding: 120px 40px 80px; }
+  .calendar-filters {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px;
+  }
+  .filter-btn {
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 10px 20px; border: 1px solid rgba(201,168,76,0.25);
+    background: transparent; color: var(--gray); cursor: pointer;
+    transition: all 0.2s; font-family: 'Jost', sans-serif;
+  }
+  .filter-btn.active, .filter-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.05); }
+  .filter-select {
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    padding: 10px 16px; border: 1px solid rgba(201,168,76,0.25);
+    background: var(--dark); color: var(--gray); cursor: pointer;
+    font-family: 'Jost', sans-serif; outline: none;
+    appearance: none; padding-right: 32px; min-width: 160px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C9A84C'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center;
+  }
+  .filter-select:focus { border-color: var(--gold); }
+  .calendar-layout { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: start; }
+  .mini-cal { background: var(--dark2); padding: 24px; }
+  .mini-cal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+  }
+  .mini-cal-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300;
+  }
+  .cal-nav {
+    background: none; border: none; color: var(--gold); cursor: pointer;
+    font-size: 18px; padding: 4px 8px; font-family: 'Jost', sans-serif;
+  }
+  .mini-cal-days {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 2px; text-align: center;
+  }
+  .day-label {
+    font-size: 10px; letter-spacing: 1px; color: var(--gray);
+    text-transform: uppercase; padding: 4px 0; margin-bottom: 4px;
+  }
+  .cal-day {
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; cursor: pointer; border-radius: 0; transition: all 0.15s;
+  }
+  .cal-day:hover { background: rgba(201,168,76,0.1); color: var(--gold); }
+  .cal-day.today { color: var(--gold); font-weight: 500; }
+  .cal-day.selected { background: var(--gold); color: var(--black); }
+  .cal-day.has-slots::after {
+    content: ''; display: block; width: 4px; height: 4px;
+    border-radius: 50%; background: var(--gold); margin: 1px auto 0;
+    position: absolute; bottom: 3px;
+  }
+  .cal-day.has-slots { position: relative; }
+  .cal-day.empty { opacity: 0; pointer-events: none; }
+  .cal-day.other-month { opacity: 0.3; }
+  .slots-panel { }
+  .slots-date {
+    font-family: 'Cormorant Garamond', serif; font-size: 28px;
+    font-weight: 300; margin-bottom: 24px; color: var(--white);
+  }
+  .slots-date em { font-style: italic; color: var(--gold); }
+  .slots-grid { display: flex; flex-direction: column; gap: 2px; }
+  .slot {
+    background: var(--dark2); padding: 16px 24px;
+    display: grid; grid-template-columns: 80px 1fr auto;
+    align-items: center; gap: 16px; transition: background 0.2s;
+  }
+  .slot:hover { background: var(--dark3); }
+  .slot.booked { opacity: 0.4; pointer-events: none; }
+  .slot-time {
+    font-family: 'Cormorant Garamond', serif; font-size: 22px;
+    font-weight: 300; color: var(--gold);
+  }
+  .slot-info { }
+  .slot-master { font-size: 13px; letter-spacing: 0.5px; margin-bottom: 2px; }
+  .slot-service { font-size: 11px; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; }
+  .slot-price { font-size: 13px; color: var(--gold-light); margin-right: 16px; }
+  .slot-status {
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 6px 14px; border: 1px solid;
+  }
+  .slot-status.available { border-color: rgba(201,168,76,0.4); color: var(--gold); cursor: pointer; }
+  .slot-status.available:hover { background: var(--gold); color: var(--black); }
+  .slot-status.booked-label { border-color: rgba(136,136,136,0.2); color: var(--gray); }
+  .slot-actions { display: flex; align-items: center; gap: 12px; }
+
+  /* ── BOOKING MODAL ── */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.85); align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--dark2); padding: 48px; max-width: 480px; width: 100%;
+    border: 1px solid rgba(201,168,76,0.2); position: relative;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px; background: none;
+    border: none; color: var(--gray); font-size: 24px; cursor: pointer;
+  }
+  .modal-close:hover { color: var(--gold); }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 32px;
+    font-weight: 300; margin-bottom: 8px;
+  }
+  .modal-subtitle { font-size: 12px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 32px; }
+  .modal-summary {
+    background: var(--dark3); padding: 16px 20px; margin-bottom: 28px;
+    border-left: 2px solid var(--gold);
+  }
+  .modal-summary p { font-size: 13px; color: var(--gray-light); margin-bottom: 4px; }
+  .modal-summary p strong { color: var(--gold); font-weight: 400; }
+  .form-group { margin-bottom: 20px; }
+  .form-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); display: block; margin-bottom: 8px; }
+  .form-input {
+    width: 100%; padding: 14px 16px; background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.2); color: var(--white);
+    font-family: 'Jost', sans-serif; font-size: 15px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--gold); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-note { font-size: 12px; color: var(--gray); margin-top: 16px; }
+  .btn-submit {
+    width: 100%; padding: 16px; background: var(--gold); color: var(--black);
+    border: none; font-family: 'Jost', sans-serif; font-size: 12px;
+    letter-spacing: 3px; text-transform: uppercase; cursor: pointer;
+    transition: background 0.2s; margin-top: 24px;
+  }
+  .btn-submit:hover { background: var(--gold-light); }
+  .success-msg {
+    text-align: center; padding: 20px 0;
+  }
+  .success-icon {
+    font-family: 'Cormorant Garamond', serif; font-size: 64px;
+    color: var(--gold); display: block; margin-bottom: 16px;
+  }
+  .success-msg h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 28px;
+    font-weight: 300; margin-bottom: 8px;
+  }
+  .success-msg p { font-size: 14px; color: var(--gray); }
+
+  /* ── PRICE LIST ── */
+  .price-tabs { display: flex; gap: 2px; margin-bottom: 40px; flex-wrap: wrap; }
+  .price-tab {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 12px 24px; background: var(--dark2); color: var(--gray);
+    border: none; cursor: pointer; font-family: 'Jost', sans-serif;
+    transition: all 0.2s;
+  }
+  .price-tab.active { background: var(--gold); color: var(--black); }
+  .price-tab:hover:not(.active) { color: var(--gold); }
+  .price-category { margin-bottom: 48px; }
+  .price-category-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 28px;
+    font-weight: 300; margin-bottom: 2px; padding-bottom: 16px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .price-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .price-item-name { font-size: 15px; }
+  .price-item-detail { font-size: 12px; color: var(--gray); margin-top: 2px; letter-spacing: 0.5px; }
+  .price-item-price {
+    font-family: 'Cormorant Garamond', serif; font-size: 22px;
+    font-weight: 300; color: var(--gold); white-space: nowrap; margin-left: 24px;
+  }
+  .price-archive-badge {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 10px; border: 1px solid rgba(136,136,136,0.3); color: var(--gray);
+    display: inline-block; margin-bottom: 8px;
+  }
+  .price-valid { font-size: 12px; color: var(--gray); margin-bottom: 32px; letter-spacing: 1px; }
+  .archive-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gray); cursor: pointer; margin-top: 24px;
+    background: none; border: none; font-family: 'Jost', sans-serif;
+  }
+  .archive-toggle:hover { color: var(--gold); }
+  .archive-section { display: none; margin-top: 32px; opacity: 0.6; }
+  .archive-section.open { display: block; }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-block { margin-bottom: 40px; }
+  .contact-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .contact-value { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; line-height: 1.5; }
+  .hours-grid { }
+  .hours-row {
+    display: flex; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 14px;
+  }
+  .hours-day { color: var(--gray); }
+  .hours-time { color: var(--gold-light); }{
+  "css.validate": false,
+  "less.validate": false,
+  "scss.validate": false,
+  "css.lint.emptyRules": "ignore",
+  "html.validate.styles": false
+}
+  .social-links-big { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+  .social-big {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 14px; letter-spacing: 1px; color: var(--gray-light);
+    text-decoration: none; transition: color 0.2s; cursor: pointer;
+  }
+  .social-big:hover { color: var(--gold); }
+  .social-big-icon {
+    width: 40px; height: 40px; border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .map-placeholder {
+    background: var(--dark2); height: 300px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(201,168,76,0.1); flex-direction: column; gap: 12px;
+  }
+  .map-placeholder span { color: var(--gray); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 48px 40px; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 32px;
+    font-weight: 300; letter-spacing: 6px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .footer-links { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+  .footer-links a {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray); text-decoration: none; transition: color 0.2s; cursor: pointer;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 12px; color: rgba(136,136,136,0.5); letter-spacing: 1px; }
+
+  /* ── DIVIDER ── */
+  .gold-divider { width: 60px; height: 1px; background: var(--gold); margin: 24px 0 40px; }
+
+  
+
+  /* ── RESPONSIVE ── */
+  .yr-month-btn {
+    font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:6px 4px;
+    background:var(--dark3);border:1px solid rgba(201,168,76,0.1);color:var(--gray);
+    cursor:pointer;font-family:'Jost',sans-serif;text-align:center;transition:all 0.15s;
+  }
+  .yr-month-btn:hover,.yr-month-btn.active-month{border-color:var(--gold);color:var(--gold);}
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .btn-book-nav { display: none; }
+    .lang-switcher { display: none; }
+    section { padding: 100px 20px 60px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .masters-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    .calendar-layout { grid-template-columns: 1fr; }
+    .mini-cal { display: none; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    .modal { padding: 28px 20px; }
+    .calendar-wrap { padding: 100px 20px 60px; }
+    .about-facts { grid-template-columns: 1fr 1fr; }
+    h2 { font-size: 36px; }
+    .slot { grid-template-columns: 70px 1fr; }
+    .slot-actions { flex-direction: column; align-items: flex-end; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  [data-page] { display: none; }
+  [data-page].active { display: block; }
+  #hero-page { display: block; }
+
+  /* ── AUTH FLOW ── */
+  .auth-tabs { display: flex; gap: 2px; margin-bottom: 24px; }
+  .auth-tab {
+    flex: 1; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 11px 8px; background: var(--dark3); color: var(--gray);
+    border: none; cursor: pointer; font-family: 'Jost', sans-serif;
+    transition: all 0.2s; border-bottom: 2px solid transparent;
+  }
+  .auth-tab.active { color: var(--gold); border-bottom-color: var(--gold); background: transparent; }
+  .auth-tab:hover:not(.active) { color: var(--gray-light); }
+  .btn-google {
+    width: 100%; padding: 13px 16px; background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.2); color: var(--white);
+    font-family: 'Jost', sans-serif; font-size: 13px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    transition: border-color 0.2s; letter-spacing: 0.5px; margin-bottom: 4px;
+  }
+  .btn-google:hover { border-color: var(--gold); }
+  .auth-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 20px 0; color: var(--gray); font-size: 12px; letter-spacing: 1px;
+  }
+  .auth-divider::before, .auth-divider::after {
+    content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.08);
+  }
+  .nav-user {
+    font-size: 12px; letter-spacing: 1px; color: var(--gold-light);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-user-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0;
+  }
+  .nav-signout {
+    font-size: 11px; color: var(--gray); cursor: pointer; background: none;
+    border: none; font-family: 'Jost', sans-serif; letter-spacing: 1px;
+    text-transform: uppercase; padding: 0;
+  }
+  .nav-signout:hover { color: var(--gold); }
+
+  /* ══ NEWS FEED WIDGET ══ */
+  .news-bubble {
+    position: fixed; bottom: 28px; right: 28px; z-index: 180;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  }
+  .news-trigger {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--gold); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; flex-shrink: 0;
+  }
+  .news-trigger:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(201,168,76,0.6);
+  }
+  .news-trigger svg { width: 24px; height: 24px; }
+  .news-trigger-dot {
+    position: absolute; top: 2px; right: 2px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--dark); border: 2px solid var(--gold);
+    font-size: 9px; font-weight: 500; color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Jost', sans-serif;
+  }
+  .news-panel {
+    width: 340px; background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.2);
+    box-shadow: 0 12px 48px rgba(0,0,0,0.6);
+    display: none; flex-direction: column;
+    max-height: 520px; overflow: hidden;
+  }
+  .news-panel.open { display: flex; animation: newsSlideIn 0.25s ease; }
+  @keyframes newsSlideIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .news-panel-header {
+    padding: 18px 20px 14px; border-bottom: 1px solid rgba(201,168,76,0.12);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .news-panel-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300;
+  }
+  .news-panel-title em { font-style: italic; color: var(--gold); }
+  .news-panel-close {
+    background: none; border: none; color: var(--gray);
+    font-size: 22px; cursor: pointer; line-height: 1; padding: 0 2px;
+    transition: color 0.15s;
+  }
+  .news-panel-close:hover { color: var(--gold); }
+  .news-filter-row {
+    display: flex; gap: 0; border-bottom: 1px solid rgba(201,168,76,0.1);
+    flex-shrink: 0; overflow-x: auto;
+  }
+  .news-filter-btn {
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 9px 14px; background: none; border: none; border-bottom: 2px solid transparent;
+    color: var(--gray); cursor: pointer; white-space: nowrap;
+    font-family: 'Jost', sans-serif; transition: all 0.15s;
+  }
+  .news-filter-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .news-filter-btn:hover:not(.active) { color: var(--gray-light); }
+  .news-list {
+    overflow-y: auto; flex: 1;
+    scrollbar-width: thin; scrollbar-color: rgba(201,168,76,0.2) transparent;
+  }
+  .news-item {
+    padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer; transition: background 0.15s; display: flex; gap: 14px;
+  }
+  .news-item:hover { background: rgba(255,255,255,0.02); }
+  .news-item:last-child { border-bottom: none; }
+  .news-item-icon {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+    margin-top: 2px;
+  }
+  .news-icon-promo    { background: rgba(201,168,76,0.12); }
+  .news-icon-holiday  { background: rgba(91,155,213,0.12); }
+  .news-icon-team     { background: rgba(76,175,132,0.12); }
+  .news-icon-news     { background: rgba(224,156,53,0.12); }
+  .news-item-body { flex: 1; min-width: 0; }
+  .news-item-tag {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 4px; display: block;
+  }
+  .tag-promo   { color: var(--gold); }
+  .tag-holiday { color: #5B9BD5; }
+  .tag-team    { color: #4CAF84; }
+  .tag-news    { color: #E09C35; }
+  .news-item-title {
+    font-size: 13px; font-weight: 400; line-height: 1.4;
+    margin-bottom: 4px; color: var(--white);
+  }
+  .news-item-date { font-size: 11px; color: var(--gray); letter-spacing: 0.3px; }
+  .news-item-new {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
+    flex-shrink: 0; margin-top: 6px;
+  }
+
+  /* ── ARTICLE MODAL ── */
+  .news-article-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 190;
+    background: rgba(0,0,0,0.7); align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .news-article-backdrop.open { display: flex; }
+  .news-article {
+    background: var(--dark2); max-width: 520px; width: 100%;
+    border: 1px solid rgba(201,168,76,0.2); position: relative;
+    max-height: 85vh; overflow-y: auto;
+  }
+  .news-article-img {
+    width: 100%; height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .news-article-img.bg-promo   { background: rgba(201,168,76,0.07); }
+  .news-article-img.bg-holiday { background: rgba(91,155,213,0.07); }
+  .news-article-img.bg-team    { background: rgba(76,175,132,0.07); }
+  .news-article-img.bg-news    { background: rgba(224,156,53,0.07); }
+  .news-article-body { padding: 32px; }
+  .news-article-tag {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 10px; display: block;
+  }
+  .news-article-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300;
+    line-height: 1.2; margin-bottom: 8px;
+  }
+  .news-article-meta { font-size: 12px; color: var(--gray); margin-bottom: 24px; letter-spacing: 0.5px; }
+  .news-article-text { font-size: 14px; color: var(--gray-light); line-height: 1.85; }
+  .news-article-text p { margin-bottom: 14px; }
+  .news-article-text p:last-child { margin-bottom: 0; }
+  .news-article-close {
+    position: absolute; top: 14px; right: 18px; background: none;
+    border: none; color: var(--gray); font-size: 26px; cursor: pointer; z-index: 1;
+  }
+  .news-article-close:hover { color: var(--gold); }
+  .news-cta {
+    display: inline-block; margin-top: 24px; padding: 12px 28px;
+    background: var(--gold); color: var(--black); font-size: 11px;
+    letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer;
+    border: none; font-family: 'Jost', sans-serif; transition: background 0.2s;
+  }
+  .news-cta:hover { background: var(--gold-light); }
+
+  @media (max-width: 480px) {
+    .news-panel { width: calc(100vw - 32px); }
+    .news-bubble { bottom: 20px; right: 16px; }
+  }
+
+  /* ── NEWS ARCHIVE ── */
+  .news-archive-divider {
+    display: flex; align-items: center; gap: 0;
+    border-top: 1px solid rgba(201,168,76,0.1); flex-shrink: 0;
+  }
+  .news-archive-btn {
+    width: 100%; padding: 12px 20px; background: none; border: none;
+    color: var(--gray); font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; cursor: pointer; font-family: 'Jost', sans-serif;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: color 0.15s; flex-shrink: 0;
+  }
+  .news-archive-btn:hover { color: var(--gold); }
+  .news-archive-btn .arc-chevron { transition: transform 0.2s; font-size: 14px; }
+  .news-archive-btn.open .arc-chevron { transform: rotate(180deg); }
+  .news-archive-list {
+    display: none; border-top: 1px solid rgba(255,255,255,0.04);
+    background: rgba(0,0,0,0.2); flex-shrink: 0;
+  }
+  .news-archive-list.open { display: block; }
+  .news-archive-item {
+    padding: 11px 20px 11px 52px; border-bottom: 1px solid rgba(255,255,255,0.03);
+    cursor: pointer; transition: background 0.15s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .news-archive-item:hover { background: rgba(255,255,255,0.02); }
+  .news-archive-item:last-child { border-bottom: none; }
+  .arc-item-dot { width: 5px; height: 5px; border-radius: 50%;
+    flex-shrink: 0; opacity: 0.5; }
+  .arc-item-dot.promo   { background: var(--gold); }
+  .arc-item-dot.holiday { background: #5B9BD5; }
+  .arc-item-dot.team    { background: #4CAF84; }
+  .arc-item-dot.news    { background: #E09C35; }
+  .arc-item-title { font-size: 12px; color: var(--gray); flex: 1;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .arc-item-date { font-size: 10px; color: rgba(136,136,136,0.5);
+    flex-shrink: 0; letter-spacing: 0.3px; }
+  .news-active-count {
+    font-size: 10px; color: rgba(136,136,136,0.4); letter-spacing: 0.5px;
+    padding: 6px 20px 2px; flex-shrink: 0;
+  }
+
+  /* ── SOCIAL DOCK (bottom-left) ── */
+  .social-dock {
+    position: fixed; bottom: 28px; left: 28px; z-index: 180;
+    display: flex; flex-direction: column; gap: 10px; align-items: center;
+  }
+  .social-dock-label {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(136,136,136,0.4); writing-mode: vertical-rl;
+    transform: rotate(180deg); margin-bottom: 4px; user-select: none;
+  }
+  .social-dock-line {
+    width: 1px; height: 32px;
+    background: linear-gradient(transparent, rgba(201,168,76,0.3));
+    margin-bottom: 2px;
+  }
+  .social-dock-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,168,76,0.18); background: rgba(10,10,10,0.7);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s; text-decoration: none;
+    position: relative;
+  }
+  .social-dock-icon:hover {
+    border-color: var(--gold); background: rgba(201,168,76,0.08);
+    transform: translateX(3px);
+  }
+  .social-dock-icon svg { width: 17px; height: 17px; fill: var(--gray-light); transition: fill 0.2s; }
+  .social-dock-icon:hover svg { fill: var(--gold); }
+  .social-dock-tooltip {
+    position: absolute; left: 48px; top: 50%; transform: translateY(-50%);
+    background: var(--dark2); border: 1px solid rgba(201,168,76,0.2);
+    padding: 5px 12px; font-size: 11px; letter-spacing: 1px;
+    color: var(--gold-light); white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: opacity 0.15s; border-left: 2px solid var(--gold);
+  }
+  .social-dock-icon:hover .social-dock-tooltip { opacity: 1; }
+  @media (max-width: 480px) {
+    .social-dock { bottom: 20px; left: 16px; gap: 8px; }
+    .social-dock-label { display: none; }
+    .social-dock-line { display: none; }
+    .social-dock-icon { width: 36px; height: 36px; }
+    .social-dock-tooltip { display: none; }
+  }
+
+  /* ── NEWS SEARCH BAR ── */
+  .news-search-row {
+    display: flex; align-items: center; gap: 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1); flex-shrink: 0;
+    padding: 0 12px; background: rgba(0,0,0,0.15);
+  }
+  .news-search-icon {
+    font-size: 13px; color: var(--gray); flex-shrink: 0; pointer-events: none;
+  }
+  .news-search-input {
+    flex: 1; padding: 10px 10px; background: none; border: none;
+    color: var(--white); font-family: 'Jost', sans-serif; font-size: 13px;
+    outline: none; letter-spacing: 0.3px;
+  }
+  .news-search-input::placeholder { color: rgba(136,136,136,0.5); }
+  .news-search-clear {
+    background: none; border: none; color: var(--gray); cursor: pointer;
+    font-size: 16px; padding: 0 4px; line-height: 1; display: none;
+    transition: color 0.15s;
+  }
+  .news-search-clear.visible { display: block; }
+  .news-search-clear:hover { color: var(--gold); }
+  .news-search-empty {
+    padding: 28px 20px; text-align: center;
+    font-size: 13px; color: var(--gray); letter-spacing: 0.5px;
+  }
+  .news-search-empty em { color: var(--gold); font-style: normal; }
+
+  /* ── NEWS BACK TO TOP ── */
+  .news-back-top {
+    display: none; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 11px 20px; background: none;
+    border: none; border-top: 1px solid rgba(201,168,76,0.12);
+    color: var(--gray); font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; cursor: pointer; font-family: 'Jost', sans-serif;
+    transition: color 0.15s, background 0.15s; flex-shrink: 0;
+  }
+  .news-back-top.visible { display: flex; }
+  .news-back-top:hover { color: var(--gold); background: rgba(201,168,76,0.04); }
+  .news-back-top-arrow { font-size: 14px; transition: transform 0.2s; }
+  .news-back-top:hover .news-back-top-arrow { transform: translateY(-2px); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Lumi<span>ère</span></div>
+  <div class="nav-links">
+    <a onclick="showPage('about')" data-nav="about" data-i18n="nav_about">About</a>
+    <a onclick="showPage('calendar')" data-nav="calendar" data-i18n="nav_calendar">Booking</a>
+    <a onclick="showPage('prices')" data-nav="prices" data-i18n="nav_prices">Prices</a>
+    <a onclick="showPage('contact')" data-nav="contact" data-i18n="nav_contact">Contact</a>
+  </div>
+  <div class="nav-right" id="navRight">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('pl')">PL</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    </div>
+    <button class="btn-book-nav" onclick="showPage('calendar')" data-i18n="btn_book">Book Now</button>
+    <div class="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('about');toggleMobile()" data-i18n="nav_about">About</a>
+  <a onclick="showPage('calendar');toggleMobile()" data-i18n="nav_calendar">Booking</a>
+  <a onclick="showPage('prices');toggleMobile()" data-i18n="nav_prices">Prices</a>
+  <a onclick="showPage('contact');toggleMobile()" data-i18n="nav_contact">Contact</a>
+  <a onclick="setLang('en')">EN &nbsp;|&nbsp; PL &nbsp;|&nbsp; RU</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<div id="hero-page">
+<div id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content fade-in visible">
+    <span class="hero-tag" data-i18n="hero_tag">Premium Beauty Studio · Warsaw</span>
+    <h1>Lumi<em>ère</em><br>Salon</h1>
+    <p class="hero-sub" data-i18n="hero_sub">Where artistry meets luxury. Three masters, one vision — your perfect self.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('calendar')" data-i18n="btn_book">Book Now</button>
+      <button class="btn-outline" onclick="showPage('about')" data-i18n="btn_discover">Discover</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ ABOUT + MASTERS ══ -->
+<div id="about-page" data-page>
+<section>
+  <span class="section-tag" data-i18n="tag_about">Our Story</span>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 data-i18n="about_title">Beauty is an <em>art</em></h2>
+      <div class="gold-divider"></div>
+      <p class="section-desc" data-i18n="about_desc">Lumière is a multi-service beauty studio dedicated to the finest craft in hair, nails, and aesthetic treatments. Every appointment is a personal ritual.</p>
+      <p style="color:var(--gray);font-size:14px;line-height:1.9;" data-i18n="about_long">Our team of certified masters brings years of European training and a passion for excellence. We believe beauty is not applied — it is revealed. From a precise cut to a full transformation, we hold ourselves to a standard where every detail matters.</p>
+    </div>
+    <div>
+      <div class="about-facts">
+        <div class="fact"><div class="fact-num">3</div><div class="fact-label" data-i18n="fact_masters">Masters</div></div>
+        <div class="fact"><div class="fact-num">7+</div><div class="fact-label" data-i18n="fact_years">Years exp.</div></div>
+        <div class="fact"><div class="fact-num">500+</div><div class="fact-label" data-i18n="fact_clients">Happy clients</div></div>
+        <div class="fact"><div class="fact-num">40+</div><div class="fact-label" data-i18n="fact_services">Services</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <span class="section-tag" data-i18n="tag_masters">Our Masters</span>
+  <h2 data-i18n="masters_title">Meet the <em>artists</em></h2>
+  <div class="gold-divider"></div>
+  <div class="masters-grid">
+    <div class="master-card" onclick="openMaster(0)">
+      <div class="master-photo">
+        <div class="master-initials">AV</div>
+        <div class="master-overlay">
+          <div class="master-name">Anna Volkov</div>
+          <div class="master-role" data-i18n="role_hair">Hair Master</div>
+        </div>
+      </div>
+      <div class="master-info">
+        <div class="master-services">
+          <span class="service-tag" data-i18n="svc_cut">Cut</span>
+          <span class="service-tag" data-i18n="svc_color">Color</span>
+          <span class="service-tag" data-i18n="svc_style">Styling</span>
+        </div>
+        <div class="master-socials">
+          <a class="social-link">Instagram</a>
+          <a class="social-link">Portfolio →</a>
+        </div>
+      </div>
+    </div>
+    <div class="master-card" onclick="openMaster(1)">
+      <div class="master-photo">
+        <div class="master-initials">MK</div>
+        <div class="master-overlay">
+          <div class="master-name">Maria Kowalska</div>
+          <div class="master-role" data-i18n="role_beauty">Beauty Master</div>
+        </div>
+      </div>
+      <div class="master-info">
+        <div class="master-services">
+          <span class="service-tag" data-i18n="svc_brows">Brows</span>
+          <span class="service-tag" data-i18n="svc_lashes">Lashes</span>
+          <span class="service-tag" data-i18n="svc_makeup">Make-up</span>
+        </div>
+        <div class="master-socials">
+          <a class="social-link">Instagram</a>
+          <a class="social-link">Portfolio →</a>
+        </div>
+      </div>
+    </div>
+    <div class="master-card" onclick="openMaster(2)">
+      <div class="master-photo">
+        <div class="master-initials">EP</div>
+        <div class="master-overlay">
+          <div class="master-name">Elena Petrov</div>
+          <div class="master-role" data-i18n="role_nails">Nail Artist</div>
+        </div>
+      </div>
+      <div class="master-info">
+        <div class="master-services">
+          <span class="service-tag" data-i18n="svc_manicure">Manicure</span>
+          <span class="service-tag" data-i18n="svc_pedicure">Pedicure</span>
+          <span class="service-tag" data-i18n="svc_gel">Gel</span>
+        </div>
+        <div class="master-socials">
+          <a class="social-link">Instagram</a>
+          <a class="social-link">Portfolio →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <span class="section-tag" data-i18n="tag_gallery">Gallery</span>
+  <h2 data-i18n="gallery_title">Our <em>work</em></h2>
+  <div class="gold-divider"></div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-inner" style="height:100%;min-height:320px;">
+        <div class="gallery-placeholder-icon">✦</div>
+        <div class="gallery-label" data-i18n="gal_featured">Featured work</div>
+      </div>
+    </div>
+    <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder-icon">✦</div><div class="gallery-label" data-i18n="gal_color">Colour</div></div></div>
+    <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder-icon">✦</div><div class="gallery-label" data-i18n="gal_nails">Nails</div></div></div>
+    <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder-icon">✦</div><div class="gallery-label" data-i18n="gal_brows">Brows</div></div></div>
+    <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder-icon">✦</div><div class="gallery-label" data-i18n="gal_style">Styling</div></div></div>
+  </div>
+</section>
+</div>
+
+<!-- ══ CALENDAR ══ -->
+<div id="calendar-page" data-page>
+<div id="calendar">
+<div class="calendar-wrap">
+  <span class="section-tag" data-i18n="tag_booking">Booking</span>
+  <h2 data-i18n="cal_title">Reserve your <em>appointment</em></h2>
+  <div class="gold-divider"></div>
+
+  <div class="calendar-filters">
+    <button class="filter-btn active" onclick="filterMaster('all',this)" data-i18n="filter_all">All Masters</button>
+    <button class="filter-btn" onclick="filterMaster('anna',this)">Anna Volkov</button>
+    <button class="filter-btn" onclick="filterMaster('maria',this)">Maria Kowalska</button>
+    <button class="filter-btn" onclick="filterMaster('elena',this)">Elena Petrov</button>
+    <select class="filter-select" onchange="filterService(this.value)" id="serviceFilter">
+      <option value="all" data-i18n="filter_svc_all">All Services</option>
+      <option value="hair" data-i18n="filter_hair">Hair</option>
+      <option value="beauty" data-i18n="filter_beauty">Beauty</option>
+      <option value="nails" data-i18n="filter_nails">Nails</option>
+    </select>
+  </div>
+
+  <div class="calendar-layout">
+    <div class="mini-cal">
+      <div class="mini-cal-header">
+        <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+        <div class="mini-cal-title" id="calMonthTitle" style="cursor:pointer;" onclick="toggleYearPicker()">March 2026</div>
+        <button class="cal-nav" onclick="changeMonth(1)">›</button>
+      </div>
+      <!-- Year picker row -->
+      <div id="calYearPicker" style="display:none;padding:8px 0 4px;border-top:1px solid rgba(201,168,76,0.1);margin-top:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <button class="cal-nav" onclick="changeYear(-1)" style="width:28px;height:28px;font-size:14px;">‹</button>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;" id="calYearLabel">2026</span>
+          <button class="cal-nav" onclick="changeYear(1)" style="width:28px;height:28px;font-size:14px;">›</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;" id="calYearMonthGrid"></div>
+      </div>
+      <!-- Jump to date -->
+      <div style="padding:10px 0 0;border-top:1px solid rgba(201,168,76,0.08);margin-top:10px;">
+        <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:6px;">Jump to date</div>
+        <input type="date" id="calDateJump" value="2026-03-18"
+          onchange="calJumpToDate(this.value)"
+          style="width:100%;padding:8px 10px;background:var(--dark3);border:1px solid rgba(201,168,76,0.2);color:var(--white);font-family:'Jost',sans-serif;font-size:12px;outline:none;color-scheme:dark;">
+      </div>
+      <div class="mini-cal-days" id="calDays">
+        <div class="day-label">Mo</div><div class="day-label">Tu</div><div class="day-label">We</div>
+        <div class="day-label">Th</div><div class="day-label">Fr</div><div class="day-label">Sa</div><div class="day-label">Su</div>
+      </div>
+    </div>
+    <div class="slots-panel">
+      <div class="slots-date" id="slotsDateTitle"><em data-i18n="select_date">Select a date</em></div>
+      <div class="slots-grid" id="slotsGrid"></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ══ PRICES ══ -->
+<div id="prices-page" data-page>
+<section>
+  <span class="section-tag" data-i18n="tag_prices">Services & Prices</span>
+  <h2 data-i18n="prices_title">Price <em>list</em></h2>
+  <div class="gold-divider"></div>
+
+  <div class="price-tabs">
+    <button class="price-tab active" onclick="showPriceTab('hair',this)" data-i18n="tab_hair">Hair</button>
+    <button class="price-tab" onclick="showPriceTab('beauty',this)" data-i18n="tab_beauty">Beauty</button>
+    <button class="price-tab" onclick="showPriceTab('nails',this)" data-i18n="tab_nails">Nails</button>
+  </div>
+
+  <p class="price-valid" id="priceValidDate"></p>
+
+  <div id="price-hair">
+    <div class="price-category">
+      <div class="price-category-title" data-i18n="cat_cut">Haircut & Styling</div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_womenscut">Women's Cut</div><div class="price-item-detail" data-i18n="p_womenscut_d">Wash, cut, blow-dry</div></div><div class="price-item-price">180 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_menscut">Men's Cut</div><div class="price-item-detail" data-i18n="p_menscut_d">Classic or modern</div></div><div class="price-item-price">90 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_blowdry">Blow-dry</div></div><div class="price-item-price">80 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_updo">Updo / Event Style</div></div><div class="price-item-price">160–240 zł</div></div>
+    </div>
+    <div class="price-category">
+      <div class="price-category-title" data-i18n="cat_color">Colour</div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_tint">Full Tint</div><div class="price-item-detail" data-i18n="p_tint_d">Single colour, roots to ends</div></div><div class="price-item-price">from 220 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_balayage">Balayage</div><div class="price-item-detail" data-i18n="p_balayage_d">Hand-painted, natural transition</div></div><div class="price-item-price">from 380 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_highlights">Highlights</div></div><div class="price-item-price">from 260 zł</div></div>
+    </div>
+  </div>
+
+  <div id="price-beauty" style="display:none">
+    <div class="price-category">
+      <div class="price-category-title" data-i18n="cat_brows">Brows & Lashes</div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_browshaping">Brow Shaping</div><div class="price-item-detail" data-i18n="p_browshaping_d">Threading or wax</div></div><div class="price-item-price">70 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_browlamination">Brow Lamination</div></div><div class="price-item-price">150 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_lashlifting">Lash Lifting</div></div><div class="price-item-price">170 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_lashextensions">Lash Extensions</div><div class="price-item-detail" data-i18n="p_lashext_d">Classic / Volume / Mega Volume</div></div><div class="price-item-price">from 220 zł</div></div>
+    </div>
+    <div class="price-category">
+      <div class="price-category-title" data-i18n="cat_makeup">Make-up</div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_daymakeup">Day Make-up</div></div><div class="price-item-price">180 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_eveningmakeup">Evening / Event</div></div><div class="price-item-price">250 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_weddingmakeup">Wedding Make-up</div></div><div class="price-item-price">from 400 zł</div></div>
+    </div>
+  </div>
+
+  <div id="price-nails" style="display:none">
+    <div class="price-category">
+      <div class="price-category-title" data-i18n="cat_manicure">Manicure</div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_classicmani">Classic Manicure</div></div><div class="price-item-price">80 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_gelpolish">Gel Polish</div><div class="price-item-detail" data-i18n="p_gelpolish_d">Includes base and top coat</div></div><div class="price-item-price">120 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_gelextension">Gel Extension</div></div><div class="price-item-price">from 200 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_nailart">Nail Art (per nail)</div></div><div class="price-item-price">15–30 zł</div></div>
+    </div>
+    <div class="price-category">
+      <div class="price-category-title" data-i18n="cat_pedicure">Pedicure</div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_classicpedi">Classic Pedicure</div></div><div class="price-item-price">120 zł</div></div>
+      <div class="price-item"><div><div class="price-item-name" data-i18n="p_gelpedi">Gel Pedicure</div></div><div class="price-item-price">160 zł</div></div>
+    </div>
+  </div>
+
+  <button class="archive-toggle" onclick="toggleArchive()" data-i18n="archive_btn">▾ Previous price lists</button>
+  <div class="archive-section" id="archiveSection">
+    <span class="price-archive-badge" data-i18n="archive_label">Archive — 2025</span>
+    <p class="price-valid" data-i18n="archive_valid">Valid: Jan 2025 – Dec 2025</p>
+    <div class="price-item"><div><div class="price-item-name" data-i18n="p_womenscut">Women's Cut</div></div><div class="price-item-price">160 zł</div></div>
+    <div class="price-item"><div><div class="price-item-name" data-i18n="p_balayage">Balayage</div></div><div class="price-item-price">from 340 zł</div></div>
+    <div class="price-item"><div><div class="price-item-name" data-i18n="p_gelpolish">Gel Polish</div></div><div class="price-item-price">100 zł</div></div>
+  </div>
+</section>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div id="contact-page" data-page>
+<section>
+  <span class="section-tag" data-i18n="tag_contact">Find Us</span>
+  <h2 data-i18n="contact_title">Come <em>visit</em> us</h2>
+  <div class="gold-divider"></div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-block">
+        <div class="contact-label" data-i18n="label_address">Address</div>
+        <div class="contact-value">ul. Złota 12<br>00-001 Warszawa</div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-label" data-i18n="label_phone">Phone</div>
+        <div class="contact-value">+48 22 123 45 67</div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-label" data-i18n="label_hours">Opening Hours</div>
+        <div class="hours-grid">
+          <div class="hours-row"><span class="hours-day" data-i18n="day_mon">Monday</span><span class="hours-time">10:00 – 20:00</span></div>
+          <div class="hours-row"><span class="hours-day" data-i18n="day_tue">Tuesday</span><span class="hours-time">10:00 – 20:00</span></div>
+          <div class="hours-row"><span class="hours-day" data-i18n="day_wed">Wednesday</span><span class="hours-time">10:00 – 20:00</span></div>
+          <div class="hours-row"><span class="hours-day" data-i18n="day_thu">Thursday</span><span class="hours-time">10:00 – 20:00</span></div>
+          <div class="hours-row"><span class="hours-day" data-i18n="day_fri">Friday</span><span class="hours-time">10:00 – 20:00</span></div>
+          <div class="hours-row"><span class="hours-day" data-i18n="day_sat">Saturday</span><span class="hours-time">09:00 – 18:00</span></div>
+          <div class="hours-row"><span class="hours-day" data-i18n="day_sun">Sunday</span><span class="hours-time" data-i18n="closed">Closed</span></div>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-label" data-i18n="label_social">Social Media</div>
+        <div class="social-links-big">
+          <a class="social-big"><div class="social-big-icon">IG</div>@lumiere.salon</a>
+          <a class="social-big"><div class="social-big-icon">FB</div>Lumière Salon Warsaw</a>
+          <a class="social-big"><div class="social-big-icon">TK</div>@lumiere.salon</a>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="map-placeholder">
+        <span style="font-size:32px;color:var(--gold);">✦</span>
+        <span data-i18n="map_placeholder">Map integration here</span>
+        <span style="font-size:13px;color:var(--gray);">ul. Złota 12, Warszawa</span>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer id="site-footer" style="display:none;">
+  <div class="footer-logo">Lumi<span style="font-style:italic;">ère</span></div>
+  <div class="footer-links">
+    <a onclick="showPage('about')" data-i18n="nav_about">About</a>
+    <a onclick="showPage('calendar')" data-i18n="nav_calendar">Booking</a>
+    <a onclick="showPage('prices')" data-i18n="nav_prices">Prices</a>
+    <a onclick="showPage('contact')" data-i18n="nav_contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Lumière Salon · <span data-i18n="footer_rights">All rights reserved</span></div>
+</footer>
+
+<!-- ══ BOOKING MODAL ══ -->
+<div class="modal-backdrop" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+
+    <!-- STEP: slot selection summary + auth tabs -->
+    <div id="modalStep1">
+      <div class="modal-title" data-i18n="modal_title">Book Appointment</div>
+      <div class="modal-summary" id="modalSummary"></div>
+
+      <!-- Auth tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuthTab('guest',this)" id="tabGuest" data-i18n="tab_guest">Continue as Guest</button>
+        <button class="auth-tab" onclick="switchAuthTab('signin',this)" id="tabSignin" data-i18n="tab_signin">Sign In</button>
+      </div>
+
+      <!-- GUEST PANEL -->
+      <div id="authGuest">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-i18n="form_name">First Name</label>
+            <input class="form-input" id="fName" type="text" placeholder="Anna">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="form_surname">Last Name</label>
+            <input class="form-input" id="fSurname" type="text" placeholder="Kowalska">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="form_phone">Phone Number</label>
+          <input class="form-input" id="fPhone" type="tel" placeholder="+48 600 000 000">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="form_email">E-mail</label>
+          <input class="form-input" id="fEmail" type="email" placeholder="you@example.com">
+        </div>
+        <p class="form-note" data-i18n="form_note">You will receive a confirmation via SMS and email.</p>
+        <button class="btn-submit" onclick="submitBooking('guest')" data-i18n="form_submit">Confirm Booking</button>
+      </div>
+
+      <!-- SIGN IN PANEL -->
+      <div id="authSignin" style="display:none;">
+        <button class="btn-google" onclick="signInWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 18 18" style="flex-shrink:0;"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.566 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
+          <span data-i18n="btn_google">Continue with Google</span>
+        </button>
+        <div class="auth-divider"><span data-i18n="auth_or">or</span></div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="form_email">E-mail</label>
+          <input class="form-input" id="siEmail" type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="form_password">Password</label>
+          <input class="form-input" id="siPassword" type="password" placeholder="••••••••">
+        </div>
+        <button class="btn-submit" onclick="submitBooking('signin')" data-i18n="btn_signin">Sign In & Book</button>
+        <p class="form-note" style="text-align:center;margin-top:16px;">
+          <span data-i18n="no_account">No account yet?</span>
+          <a onclick="switchAuthTab('signup',document.getElementById('tabSignin'))" style="color:var(--gold);cursor:pointer;margin-left:4px;" data-i18n="link_signup">Create one</a>
+        </p>
+      </div>
+
+      <!-- SIGN UP PANEL -->
+      <div id="authSignup" style="display:none;">
+        <button class="btn-google" onclick="signUpWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 18 18" style="flex-shrink:0;"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.566 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"/></svg>
+          <span data-i18n="btn_google">Sign Up with Google</span>
+        </button>
+        <div class="auth-divider"><span data-i18n="auth_or">or</span></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-i18n="form_name">First Name</label>
+            <input class="form-input" id="suName" type="text" placeholder="Anna">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="form_surname">Last Name</label>
+            <input class="form-input" id="suSurname" type="text" placeholder="Kowalska">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="form_phone">Phone</label>
+          <input class="form-input" id="suPhone" type="tel" placeholder="+48 600 000 000">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="form_email">E-mail</label>
+          <input class="form-input" id="suEmail" type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="form_password">Password</label>
+          <input class="form-input" id="suPassword" type="password" placeholder="min. 8 characters">
+        </div>
+        <button class="btn-submit" onclick="submitBooking('signup')" data-i18n="btn_signup">Create Account & Book</button>
+        <p class="form-note" style="text-align:center;margin-top:16px;">
+          <span data-i18n="have_account">Already have an account?</span>
+          <a onclick="switchAuthTab('signin',document.getElementById('tabSignin'))" style="color:var(--gold);cursor:pointer;margin-left:4px;" data-i18n="tab_signin">Sign In</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div id="modalSuccess" style="display:none;" class="success-msg">
+      <span class="success-icon">✦</span>
+      <h3 data-i18n="success_title">Appointment Confirmed!</h3>
+      <p id="successSubMsg" data-i18n="success_msg">Check your phone and email for details. We look forward to seeing you.</p>
+      <div id="successAccountPrompt" style="display:none;margin-top:24px;padding:20px;background:var(--dark3);border-left:2px solid var(--gold);">
+        <p style="font-size:13px;color:var(--gray-light);margin-bottom:16px;" data-i18n="prompt_save">Save your details for faster booking next time?</p>
+        <button class="btn-submit" style="margin-top:0;" onclick="showSignupFromSuccess()" data-i18n="prompt_create">Create Account</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<!-- Admin panel moved to /admin — protected route -->
+
+<script>
+/* ── i18n ── */
+const LANG = {
+  en: {
+    nav_about:'About', nav_calendar:'Booking', nav_prices:'Prices', nav_contact:'Contact',
+    btn_book:'Book Now', btn_discover:'Discover',
+    hero_tag:'Premium Beauty Studio · Warsaw',
+    hero_sub:'Where artistry meets luxury. Three masters, one vision — your perfect self.',
+    tag_about:'Our Story', about_title:'Beauty is an art',
+    about_desc:'Lumière is a multi-service beauty studio dedicated to the finest craft in hair, nails, and aesthetic treatments. Every appointment is a personal ritual.',
+    about_long:'Our team of certified masters brings years of European training and a passion for excellence. We believe beauty is not applied — it is revealed. From a precise cut to a full transformation, we hold ourselves to a standard where every detail matters.',
+    fact_masters:'Masters', fact_years:'Years exp.', fact_clients:'Happy clients', fact_services:'Services',
+    tag_masters:'Our Masters', masters_title:'Meet the artists',
+    role_hair:'Hair Master', role_beauty:'Beauty Master', role_nails:'Nail Artist',
+    svc_cut:'Cut', svc_color:'Color', svc_style:'Styling', svc_brows:'Brows', svc_lashes:'Lashes', svc_makeup:'Make-up',
+    svc_manicure:'Manicure', svc_pedicure:'Pedicure', svc_gel:'Gel',
+    tag_gallery:'Gallery', gallery_title:'Our work',
+    gal_featured:'Featured work', gal_color:'Colour', gal_nails:'Nails', gal_brows:'Brows', gal_style:'Styling',
+    tag_booking:'Booking', cal_title:'Reserve your appointment',
+    filter_all:'All Masters', filter_svc_all:'All Services', filter_hair:'Hair', filter_beauty:'Beauty', filter_nails:'Nails',
+    select_date:'Select a date',
+    tag_prices:'Services & Prices', prices_title:'Price list',
+    tab_hair:'Hair', tab_beauty:'Beauty', tab_nails:'Nails',
+    cat_cut:'Haircut & Styling', p_womenscut:'Women\'s Cut', p_womenscut_d:'Wash, cut, blow-dry',
+    p_menscut:'Men\'s Cut', p_menscut_d:'Classic or modern', p_blowdry:'Blow-dry',
+    p_updo:'Updo / Event Style', cat_color:'Colour', p_tint:'Full Tint', p_tint_d:'Single colour, roots to ends',
+    p_balayage:'Balayage', p_balayage_d:'Hand-painted, natural transition', p_highlights:'Highlights',
+    cat_brows:'Brows & Lashes', p_browshaping:'Brow Shaping', p_browshaping_d:'Threading or wax',
+    p_browlamination:'Brow Lamination', p_lashlifting:'Lash Lifting', p_lashextensions:'Lash Extensions',
+    p_lashext_d:'Classic / Volume / Mega Volume', cat_makeup:'Make-up', p_daymakeup:'Day Make-up',
+    p_eveningmakeup:'Evening / Event', p_weddingmakeup:'Wedding Make-up',
+    cat_manicure:'Manicure', p_classicmani:'Classic Manicure', p_gelpolish:'Gel Polish',
+    p_gelpolish_d:'Includes base and top coat', p_gelextension:'Gel Extension', p_nailart:'Nail Art (per nail)',
+    cat_pedicure:'Pedicure', p_classicpedi:'Classic Pedicure', p_gelpedi:'Gel Pedicure',
+    archive_btn:'▾ Previous price lists', archive_label:'Archive — 2025', archive_valid:'Valid: Jan 2025 – Dec 2025',
+    price_valid:'Valid from 1 January 2026',
+    tag_contact:'Find Us', contact_title:'Come visit us',
+    label_address:'Address', label_phone:'Phone', label_hours:'Opening Hours', label_social:'Social Media',
+    day_mon:'Monday', day_tue:'Tuesday', day_wed:'Wednesday', day_thu:'Thursday',
+    day_fri:'Friday', day_sat:'Saturday', day_sun:'Sunday', closed:'Closed',
+    map_placeholder:'Map integration here',
+    footer_rights:'All rights reserved',
+    modal_title:'Book Appointment', modal_subtitle:'Fill in your details',
+    form_name:'First Name', form_surname:'Last Name', form_phone:'Phone Number', form_email:'E-mail',
+    form_note:'You will receive a confirmation via SMS and email. Your master will also receive a calendar invite.',
+    form_submit:'Confirm Booking', success_title:'Appointment Confirmed!',
+    success_msg:'Check your phone and email for details. We look forward to seeing you.',
+    slot_book:'Book', slot_booked:'Booked', form_master:'Choose Master', form_service:'Choose Service',
+    news_back_top:'Back to top',
+    signout:'Sign Out', tab_guest:'Continue as Guest', tab_signin:'Sign In', btn_google:'Continue with Google', auth_or:'or', form_password:'Password', btn_signin:'Sign In & Book', btn_signup:'Create Account & Book', no_account:'No account yet?', link_signup:'Create one', have_account:'Already have an account?', prompt_save:'Save your details for faster booking next time?', prompt_create:'Create Account', err_name:'Please fill in name and phone', err_signin:'Please enter email and password', err_signup:'Please fill in all fields', err_pass:'Password must be at least 8 characters',
+  },
+  pl: {
+    nav_about:'O nas', nav_calendar:'Rezerwacja', nav_prices:'Cennik', nav_contact:'Kontakt',
+    btn_book:'Zarezerwuj', btn_discover:'Odkryj',
+    hero_tag:'Salon Premium · Warszawa',
+    hero_sub:'Gdzie sztuka spotyka luksus. Troje mistrzów, jedna wizja — Twoje idealne ja.',
+    tag_about:'Nasza historia', about_title:'Piękno to sztuka',
+    about_desc:'Lumière to wielousługowe studio kosmetyczne poświęcone najwyższej jakości fryzjerstwa, paznokci i zabiegów estetycznych.',
+    about_long:'Nasz zespół certyfikowanych mistrzów łączy lata europejskiego szkolenia z pasją do doskonałości. Wierzymy, że piękno nie jest nakładane — jest odkrywane.',
+    fact_masters:'Mistrzowie', fact_years:'Lat dośw.', fact_clients:'Klientek', fact_services:'Usług',
+    tag_masters:'Nasz Zespół', masters_title:'Poznaj artystów',
+    role_hair:'Mistrz Fryzjerstwa', role_beauty:'Mistrz Urody', role_nails:'Artystka Paznokci',
+    svc_cut:'Strzyżenie', svc_color:'Koloryzacja', svc_style:'Stylizacja',
+    svc_brows:'Brwi', svc_lashes:'Rzęsy', svc_makeup:'Make-up',
+    svc_manicure:'Manicure', svc_pedicure:'Pedicure', svc_gel:'Żel',
+    tag_gallery:'Galeria', gallery_title:'Nasze prace',
+    gal_featured:'Wyróżniona praca', gal_color:'Koloryzacja', gal_nails:'Paznokcie', gal_brows:'Brwi', gal_style:'Stylizacja',
+    tag_booking:'Rezerwacja', cal_title:'Zarezerwuj wizytę',
+    filter_all:'Wszyscy Mistrzowie', filter_svc_all:'Wszystkie Usługi',
+    filter_hair:'Fryzjerstwo', filter_beauty:'Uroda', filter_nails:'Paznokcie',
+    select_date:'Wybierz datę',
+    tag_prices:'Usługi i Ceny', prices_title:'Cennik',
+    tab_hair:'Fryzjerstwo', tab_beauty:'Uroda', tab_nails:'Paznokcie',
+    cat_cut:'Strzyżenie i Stylizacja', p_womenscut:'Strzyżenie damskie', p_womenscut_d:'Mycie, strzyżenie, suszenie',
+    p_menscut:'Strzyżenie męskie', p_menscut_d:'Klasyczne lub nowoczesne', p_blowdry:'Modelowanie',
+    p_updo:'Upięcie / Stylizacja okazjonalna', cat_color:'Koloryzacja',
+    p_tint:'Pełna koloryzacja', p_tint_d:'Jeden kolor, od nasady do końców',
+    p_balayage:'Balayage', p_balayage_d:'Malowany ręcznie, naturalne przejście', p_highlights:'Pasemka',
+    cat_brows:'Brwi i Rzęsy', p_browshaping:'Modelowanie brwi', p_browshaping_d:'Nitkowanie lub woskiem',
+    p_browlamination:'Laminowanie brwi', p_lashlifting:'Lifting rzęs', p_lashextensions:'Przedłużanie rzęs',
+    p_lashext_d:'Klasyczne / Objętość / Mega', cat_makeup:'Make-up',
+    p_daymakeup:'Make-up dzienny', p_eveningmakeup:'Wieczorowy / Okazjonalny', p_weddingmakeup:'Make-up ślubny',
+    cat_manicure:'Manicure', p_classicmani:'Manicure klasyczny', p_gelpolish:'Lakier hybrydowy',
+    p_gelpolish_d:'Zawiera bazę i top', p_gelextension:'Przedłużanie żelem', p_nailart:'Zdobienia (za paznokieć)',
+    cat_pedicure:'Pedicure', p_classicpedi:'Pedicure klasyczny', p_gelpedi:'Pedicure hybrydowy',
+    archive_btn:'▾ Poprzednie cenniki', archive_label:'Archiwum — 2025', archive_valid:'Ważny: styczeń–grudzień 2025',
+    price_valid:'Obowiązuje od 1 stycznia 2026',
+    tag_contact:'Znajdź nas', contact_title:'Odwiedź nas',
+    label_address:'Adres', label_phone:'Telefon', label_hours:'Godziny otwarcia', label_social:'Social Media',
+    day_mon:'Poniedziałek', day_tue:'Wtorek', day_wed:'Środa', day_thu:'Czwartek',
+    day_fri:'Piątek', day_sat:'Sobota', day_sun:'Niedziela', closed:'Zamknięte',
+    map_placeholder:'Mapa tutaj',
+    footer_rights:'Wszelkie prawa zastrzeżone',
+    modal_title:'Rezerwacja wizyty', modal_subtitle:'Uzupełnij swoje dane',
+    form_name:'Imię', form_surname:'Nazwisko', form_phone:'Numer telefonu', form_email:'E-mail',
+    form_note:'Otrzymasz potwierdzenie SMS-em i e-mailem. Mistrz otrzyma zaproszenie do kalendarza.',
+    form_submit:'Potwierdź rezerwację', success_title:'Wizyta potwierdzona!',
+    success_msg:'Sprawdź swój telefon i e-mail. Czekamy na Ciebie!',
+    slot_book:'Zarezerwuj', slot_booked:'Zajęte', form_master:'Wybierz Mistrza', form_service:'Wybierz Usługę',
+    news_back_top:'Wróć na górę',
+    signout:'Wyloguj', tab_guest:'Kontynuuj jako gość', tab_signin:'Zaloguj się', btn_google:'Kontynuuj przez Google', auth_or:'lub', form_password:'Hasło', btn_signin:'Zaloguj i zarezerwuj', btn_signup:'Utwórz konto i zarezerwuj', no_account:'Nie masz konta?', link_signup:'Utwórz je', have_account:'Masz już konto?', prompt_save:'Zapisz dane, aby szybciej rezerwować następnym razem?', prompt_create:'Utwórz konto', err_name:'Podaj imię i numer telefonu', err_signin:'Podaj adres e-mail i hasło', err_signup:'Uzupełnij wszystkie pola', err_pass:'Hasło musi mieć co najmniej 8 znaków',
+  },
+  ru: {
+    nav_about:'О нас', nav_calendar:'Запись', nav_prices:'Прайс', nav_contact:'Контакты',
+    btn_book:'Записаться', btn_discover:'Узнать',
+    hero_tag:'Премиум Салон · Варшава',
+    hero_sub:'Там, где мастерство встречает роскошь. Три мастера, одно видение — ваш идеальный образ.',
+    tag_about:'Наша история', about_title:'Красота — это искусство',
+    about_desc:'Lumière — мультисервисная студия красоты, посвящённая высочайшему мастерству в сфере волос, ногтей и эстетических процедур.',
+    about_long:'Наша команда сертифицированных мастеров объединяет многолетний европейский опыт и страсть к совершенству. Мы верим, что красота не наносится — она раскрывается.',
+    fact_masters:'Мастера', fact_years:'Лет опыта', fact_clients:'Клиентов', fact_services:'Услуг',
+    tag_masters:'Наша команда', masters_title:'Познакомьтесь с мастерами',
+    role_hair:'Мастер-парикмахер', role_beauty:'Мастер красоты', role_nails:'Nail-художник',
+    svc_cut:'Стрижка', svc_color:'Окрашивание', svc_style:'Укладка',
+    svc_brows:'Брови', svc_lashes:'Ресницы', svc_makeup:'Макияж',
+    svc_manicure:'Маникюр', svc_pedicure:'Педикюр', svc_gel:'Гель',
+    tag_gallery:'Галерея', gallery_title:'Наши работы',
+    gal_featured:'Избранная работа', gal_color:'Окрашивание', gal_nails:'Ногти', gal_brows:'Брови', gal_style:'Укладка',
+    tag_booking:'Запись', cal_title:'Запись на приём',
+    filter_all:'Все мастера', filter_svc_all:'Все услуги',
+    filter_hair:'Волосы', filter_beauty:'Красота', filter_nails:'Ногти',
+    select_date:'Выберите дату',
+    tag_prices:'Услуги и цены', prices_title:'Прайс-лист',
+    tab_hair:'Волосы', tab_beauty:'Красота', tab_nails:'Ногти',
+    cat_cut:'Стрижка и укладка', p_womenscut:'Женская стрижка', p_womenscut_d:'Мытьё, стрижка, сушка',
+    p_menscut:'Мужская стрижка', p_menscut_d:'Классика или модерн', p_blowdry:'Укладка феном',
+    p_updo:'Причёска / Вечерняя укладка', cat_color:'Окрашивание',
+    p_tint:'Полное окрашивание', p_tint_d:'Один цвет, от корней до кончиков',
+    p_balayage:'Балаяж', p_balayage_d:'Ручная роспись, натуральный переход', p_highlights:'Мелирование',
+    cat_brows:'Брови и ресницы', p_browshaping:'Коррекция бровей', p_browshaping_d:'Нить или воск',
+    p_browlamination:'Ламинирование бровей', p_lashlifting:'Ламинирование ресниц', p_lashextensions:'Наращивание ресниц',
+    p_lashext_d:'Классика / Объём / Мега объём', cat_makeup:'Макияж',
+    p_daymakeup:'Дневной макияж', p_eveningmakeup:'Вечерний / Событийный', p_weddingmakeup:'Свадебный макияж',
+    cat_manicure:'Маникюр', p_classicmani:'Классический маникюр', p_gelpolish:'Гель-лак',
+    p_gelpolish_d:'База, цвет и топ', p_gelextension:'Наращивание гелем', p_nailart:'Дизайн (за ноготь)',
+    cat_pedicure:'Педикюр', p_classicpedi:'Классический педикюр', p_gelpedi:'Педикюр с гель-лаком',
+    archive_btn:'▾ Архивные прайсы', archive_label:'Архив — 2025', archive_valid:'Действовал: январь–декабрь 2025',
+    price_valid:'Действует с 1 января 2026',
+    tag_contact:'Как нас найти', contact_title:'Приходите к нам',
+    label_address:'Адрес', label_phone:'Телефон', label_hours:'Часы работы', label_social:'Социальные сети',
+    day_mon:'Понедельник', day_tue:'Вторник', day_wed:'Среда', day_thu:'Четверг',
+    day_fri:'Пятница', day_sat:'Суббота', day_sun:'Воскресенье', closed:'Закрыто',
+    map_placeholder:'Карта здесь',
+    footer_rights:'Все права защищены',
+    modal_title:'Запись на приём', modal_subtitle:'Введите ваши данные',
+    form_name:'Имя', form_surname:'Фамилия', form_phone:'Номер телефона', form_email:'E-mail',
+    form_note:'Вы получите подтверждение по SMS и email. Мастер получит приглашение в календарь.',
+    form_submit:'Подтвердить запись', success_title:'Запись подтверждена!',
+    success_msg:'Проверьте телефон и email. Ждём вас!',
+    slot_book:'Записаться', slot_booked:'Занято', form_master:'Выберите мастера', form_service:'Выберите услугу',
+    news_back_top:'Наверх',
+    signout:'Выйти', tab_guest:'Продолжить как гость', tab_signin:'Войти', btn_google:'Продолжить через Google', auth_or:'или', form_password:'Пароль', btn_signin:'Войти и записаться', btn_signup:'Создать аккаунт и записаться', no_account:'Нет аккаунта?', link_signup:'Создать', have_account:'Уже есть аккаунт?', prompt_save:'Сохранить данные для быстрой записи в следующий раз?', prompt_create:'Создать аккаунт', err_name:'Введите имя и номер телефона', err_signin:'Введите email и пароль', err_signup:'Заполните все поля', err_pass:'Пароль должен содержать не менее 8 символов',
+  }
+};
+
+let currentLang = 'en';
+let currentPage = 'home';
+let selectedMaster = 'all';
+let selectedService = 'all';
+let currentBookingSlot = null;
+
+const MONTHS = {
+  en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+  pl:['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'],
+  ru:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь']
+};
+const DAYS_SHORT = {
+  en:['Mo','Tu','We','Th','Fr','Sa','Su'],
+  pl:['Pn','Wt','Śr','Cz','Pt','So','Nd'],
+  ru:['Пн','Вт','Ср','Чт','Пт','Сб','Вс']
+};
+
+let calYear = 2026, calMonth = 2; // March (0-indexed)
+let selectedDay = 18;
+
+const MASTER_SERVICES = {
+  anna: {
+    name: 'Anna Volkov', category: 'hair',
+    services: ["Women's Cut","Men's Cut","Blow-dry","Updo / Event Style","Full Tint","Balayage","Highlights"]
+  },
+  maria: {
+    name: 'Maria Kowalska', category: 'beauty',
+    services: ["Brow Shaping","Brow Lamination","Lash Lifting","Lash Extensions","Day Make-up","Evening Make-up","Wedding Make-up"]
+  },
+  elena: {
+    name: 'Elena Petrov', category: 'nails',
+    services: ["Classic Manicure","Gel Polish","Gel Extension","Nail Art","Classic Pedicure","Gel Pedicure"]
+  }
+};
+
+const SLOTS = {
+  18:[
+    {time:'10:00', free:['anna','maria']},
+    {time:'12:00', free:['maria','elena']},
+    {time:'13:30', free:['anna','elena']},
+    {time:'15:30', free:['anna','maria','elena']},
+    {time:'17:00', free:['anna','elena']},
+  ],
+  19:[
+    {time:'10:00', free:['anna','maria','elena']},
+    {time:'11:00', free:['anna']},
+    {time:'13:00', free:['maria','elena']},
+    {time:'15:00', free:['anna','maria']},
+  ],
+  20:[
+    {time:'09:00', free:['maria','elena']},
+    {time:'11:00', free:['anna','elena']},
+    {time:'14:00', free:['anna','maria','elena']},
+  ],
+  22:[
+    {time:'10:00', free:['anna','maria']},
+    {time:'12:00', free:['maria','elena']},
+  ]
+};
+
+function setLang(lang){
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(b=>{ if(b.textContent===lang.toUpperCase()) b.classList.add('active'); });
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    if(LANG[lang][key]) el.textContent=LANG[lang][key];
+  });
+  document.getElementById('priceValidDate').textContent = LANG[lang].price_valid||'';
+  renderCalendar();
+  renderSlots();
+}
+
+function showPage(page){
+  currentPage=page;
+  document.getElementById('hero-page').style.display = page==='home'?'block':'none';
+  document.querySelectorAll('[data-page]').forEach(p=>p.classList.remove('active'));
+  document.getElementById('site-footer').style.display = page==='home'?'none':'block';
+  if(page!=='home'){
+    const el=document.getElementById(page+'-page');
+    if(el) el.classList.add('active');
+  }
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.remove('active'));
+  document.querySelectorAll(`[data-nav="${page}"]`).forEach(a=>a.classList.add('active'));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='calendar') renderCalendar();
+}
+
+function toggleMobile(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+function filterMaster(master, btn){
+  selectedMaster=master;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSlots();
+}
+
+function filterService(val){ selectedService=val; renderSlots(); }
+
+function renderCalendar(){
+  const months=MONTHS[currentLang];
+  document.getElementById('calMonthTitle').textContent=months[calMonth]+' '+calYear;
+  const days=document.getElementById('calDays');
+  // keep day labels
+  const labels=days.querySelectorAll('.day-label');
+  labels.forEach((l,i)=>{ l.textContent=DAYS_SHORT[currentLang][i]; });
+  // remove old day cells
+  days.querySelectorAll('.cal-day,.empty-cell').forEach(d=>d.remove());
+  const firstDay=new Date(calYear,calMonth,1).getDay();
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  const offset=(firstDay+6)%7;
+  for(let i=0;i<offset;i++){
+    const d=document.createElement('div');
+    d.className='cal-day empty'; d.textContent=''; days.appendChild(d);
+  }
+  for(let d=1;d<=daysInMonth;d++){
+    const el=document.createElement('div');
+    el.className='cal-day';
+    el.textContent=d;
+    if(d===18&&calMonth===2&&calYear===2026) el.classList.add('today');
+    if(d===selectedDay&&calMonth===2&&calYear===2026) el.classList.add('selected');
+    if(SLOTS[d]) el.classList.add('has-slots');
+    el.onclick=()=>selectDay(d);
+    days.appendChild(el);
+  }
+  renderSlots();
+}
+
+function selectDay(d){
+  selectedDay=d;
+  renderCalendar();
+  syncCalDateInput();
+}
+
+function changeMonth(dir){
+  calMonth+=dir;
+  if(calMonth>11){calMonth=0;calYear++;}
+  if(calMonth<0){calMonth=11;calYear--;}
+  renderCalendar();
+}
+
+// Registry for slot data — avoids passing complex objects through onclick attributes
+const _slotRegistry = {};
+
+function renderSlots(){
+  const grid=document.getElementById('slotsGrid');
+  const title=document.getElementById('slotsDateTitle');
+  const months=MONTHS[currentLang];
+  const l=LANG[currentLang];
+  if(!selectedDay){ title.innerHTML=`<em>${l.select_date}</em>`; grid.innerHTML=''; return; }
+  title.innerHTML=`${selectedDay} <em>${months[calMonth]}</em> ${calYear}`;
+  let slots=(SLOTS[selectedDay]||[]);
+  if(selectedMaster!=='all') slots=slots.filter(s=>s.free.includes(selectedMaster));
+  if(selectedService!=='all') slots=slots.filter(s=>s.free.some(m=>MASTER_SERVICES[m].category===selectedService));
+  if(!slots.length){ grid.innerHTML=`<div style="color:var(--gray);padding:24px 0;font-size:14px;">— No available slots —</div>`; return; }
+  grid.innerHTML=slots.map((s,i)=>{
+    let freeMasters=[...s.free];
+    if(selectedMaster!=='all') freeMasters=freeMasters.filter(m=>m===selectedMaster);
+    if(selectedService!=='all') freeMasters=freeMasters.filter(m=>MASTER_SERVICES[m].category===selectedService);
+    // store in registry so onclick just passes a safe key
+    const regKey=`${selectedDay}_${i}`;
+    _slotRegistry[regKey]={time:s.time, freeMasters};
+    const avatars=freeMasters.map(m=>`<span style="font-size:12px;letter-spacing:.5px;color:var(--gold-light);">${MASTER_SERVICES[m].name}</span>`).join('<span style="color:var(--gray);margin:0 6px;">·</span>');
+    return `
+    <div class="slot">
+      <div class="slot-time">${s.time}</div>
+      <div class="slot-info">
+        <div class="slot-master" style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">${avatars}</div>
+        <div class="slot-service" style="margin-top:4px;">${freeMasters.length} master${freeMasters.length>1?'s':''} available</div>
+      </div>
+      <div class="slot-actions">
+        <button class="slot-status available" onclick="openBooking('${regKey}')">${l.slot_book||'Book'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openBooking(regKey){
+  const {time, freeMasters}=_slotRegistry[regKey]||{};
+  if(!time||!freeMasters){ console.error('Slot not found:',regKey); return; }
+  currentBookingSlot={time, freeMasters};
+  const months=MONTHS[currentLang];
+  const l=LANG[currentLang];
+  // Build master dropdown
+  const masterOpts = freeMasters.map(m=>`<option value="${m}">${MASTER_SERVICES[m].name}</option>`).join('');
+  // Build service dropdown for first master (updates on change)
+  const firstMaster = freeMasters[0];
+  const svcOpts = MASTER_SERVICES[firstMaster].services.map(s=>`<option value="${s}">${s}</option>`).join('');
+  document.getElementById('modalSummary').innerHTML=`
+    <p style="margin-bottom:12px;"><strong>${time}</strong> · ${selectedDay} ${months[calMonth]} ${calYear}</p>
+    <div style="margin-bottom:14px;">
+      <label style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:8px;" data-i18n="form_master">${l.form_master||'Choose Master'}</label>
+      <select id="modalMasterSelect" class="form-input" style="padding:12px 16px;" onchange="updateServiceDropdown(this.value)">
+        ${masterOpts}
+      </select>
+    </div>
+    <div>
+      <label style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:8px;" data-i18n="form_service">${l.form_service||'Choose Service'}</label>
+      <select id="modalServiceSelect" class="form-input" style="padding:12px 16px;">
+        ${svcOpts}
+      </select>
+    </div>
+  `;
+  document.getElementById('modalStep1').style.display='block';
+  document.getElementById('modalSuccess').style.display='none';
+  document.getElementById('bookingModal').classList.add('open');
+  document.querySelectorAll('#bookingModal [data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    if(l[key]) el.textContent=l[key];
+  });
+  // if signed in — switch straight to guest tab with pre-filled data
+  if(currentUser){
+    switchAuthTab('guest', document.getElementById('tabGuest'));
+    document.getElementById('tabGuest').textContent = currentUser.name;
+    document.getElementById('tabGuest').style.color = 'var(--gold)';
+    prefillGuestFromUser();
+  } else {
+    // reset tabs to default
+    switchAuthTab('guest', document.getElementById('tabGuest'));
+    document.getElementById('tabGuest').textContent = l.tab_guest||'Continue as Guest';
+    document.getElementById('tabGuest').style.color = '';
+  }
+}
+
+function updateServiceDropdown(masterKey){
+  const sel=document.getElementById('modalServiceSelect');
+  if(!sel) return;
+  sel.innerHTML=MASTER_SERVICES[masterKey].services.map(s=>`<option value="${s}">${s}</option>`).join('');
+}
+
+function closeModal(){
+  document.getElementById('bookingModal').classList.remove('open');
+}
+
+/* ── AUTH STATE ── */
+let currentUser = null; // {name, surname, phone, email, method:'guest'|'email'|'google'}
+
+function updateNavUser(){
+  const l=LANG[currentLang];
+  const btnBook=document.querySelector('.btn-book-nav');
+  let userEl=document.getElementById('navUserInfo');
+  if(currentUser){
+    if(btnBook) btnBook.style.display='none';
+    if(!userEl){
+      const right=document.getElementById('navRight');
+      const div=document.createElement('div');
+      div.id='navUserInfo';
+      div.className='nav-user';
+      div.innerHTML=`<span class="nav-user-dot"></span><span>${currentUser.name}</span><button class="nav-signout" onclick="signOut()">${l.signout||'Sign out'}</button>`;
+      right.insertBefore(div, right.firstChild);
+    } else {
+      userEl.querySelector('span:nth-child(2)').textContent=currentUser.name;
+      userEl.querySelector('.nav-signout').textContent=l.signout||'Sign out';
+    }
+  } else {
+    if(btnBook) btnBook.style.display='';
+    if(userEl) userEl.remove();
+  }
+}
+
+function signOut(){
+  currentUser=null;
+  updateNavUser();
+}
+
+function switchAuthTab(tab, btn){
+  document.querySelectorAll('.auth-tab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById('authGuest').style.display='none';
+  document.getElementById('authSignin').style.display='none';
+  document.getElementById('authSignup').style.display='none';
+  if(tab==='guest') document.getElementById('authGuest').style.display='block';
+  if(tab==='signin') document.getElementById('authSignin').style.display='block';
+  if(tab==='signup') document.getElementById('authSignup').style.display='block';
+}
+
+function signInWithGoogle(){
+  // Simulates Google OAuth — in production connect to Firebase/Supabase
+  currentUser={name:'Katarzyna', surname:'Nowak', phone:'+48 600 111 222', email:'k.nowak@gmail.com', method:'google'};
+  prefillGuestFromUser();
+  switchAuthTab('guest', document.getElementById('tabGuest'));
+  document.getElementById('tabGuest').textContent = currentUser.name + ' (Google)';
+  document.getElementById('tabGuest').style.color = 'var(--gold)';
+}
+
+function signUpWithGoogle(){
+  signInWithGoogle();
+}
+
+function prefillGuestFromUser(){
+  if(!currentUser) return;
+  const n=document.getElementById('fName'); if(n) n.value=currentUser.name;
+  const s=document.getElementById('fSurname'); if(s) s.value=currentUser.surname;
+  const p=document.getElementById('fPhone'); if(p) p.value=currentUser.phone;
+  const e=document.getElementById('fEmail'); if(e) e.value=currentUser.email;
+}
+
+function validateMasterService(){
+  const masterSel=document.getElementById('modalMasterSelect');
+  const serviceSel=document.getElementById('modalServiceSelect');
+  if(!masterSel||!masterSel.value){ alert('Please choose a master'); return false; }
+  if(!serviceSel||!serviceSel.value){ alert('Please choose a service'); return false; }
+  return true;
+}
+
+function submitBooking(mode){
+  if(!validateMasterService()) return;
+  const l=LANG[currentLang];
+
+  if(mode==='guest'){
+    const name=document.getElementById('fName').value.trim();
+    const phone=document.getElementById('fPhone').value.trim();
+    const email=document.getElementById('fEmail').value.trim();
+    if(!name||!phone){ alert(l.err_name||'Please fill in name and phone'); return; }
+    // show success + account prompt if not logged in
+    showSuccess(false);
+
+  } else if(mode==='signin'){
+    const email=document.getElementById('siEmail').value.trim();
+    const pass=document.getElementById('siPassword').value;
+    if(!email||!pass){ alert(l.err_signin||'Please enter email and password'); return; }
+    // Simulate successful sign-in
+    currentUser={name:'Katarzyna', surname:'Nowak', phone:'+48 600 111 222', email, method:'email'};
+    updateNavUser();
+    showSuccess(true);
+
+  } else if(mode==='signup'){
+    const name=document.getElementById('suName').value.trim();
+    const phone=document.getElementById('suPhone').value.trim();
+    const email=document.getElementById('suEmail').value.trim();
+    const pass=document.getElementById('suPassword').value;
+    if(!name||!phone||!email||!pass){ alert(l.err_signup||'Please fill in all fields'); return; }
+    if(pass.length<8){ alert(l.err_pass||'Password must be at least 8 characters'); return; }
+    currentUser={name, surname:document.getElementById('suSurname').value, phone, email, method:'email'};
+    updateNavUser();
+    showSuccess(true);
+  }
+  renderSlots();
+}
+
+function showSuccess(isLoggedIn){
+  const l=LANG[currentLang];
+  document.getElementById('modalStep1').style.display='none';
+  document.getElementById('modalSuccess').style.display='block';
+  document.getElementById('modalSuccess').querySelector('h3').textContent=l.success_title||'Confirmed!';
+  document.getElementById('successSubMsg').textContent=l.success_msg||'We look forward to seeing you.';
+  // show account creation prompt only for pure guests
+  const prompt=document.getElementById('successAccountPrompt');
+  if(prompt) prompt.style.display = (!isLoggedIn && !currentUser) ? 'block' : 'none';
+}
+
+function showSignupFromSuccess(){
+  document.getElementById('modalSuccess').style.display='none';
+  document.getElementById('modalStep1').style.display='block';
+  switchAuthTab('signup', document.getElementById('tabSignin'));
+}
+
+function showPriceTab(tab,btn){
+  ['hair','beauty','nails'].forEach(t=>{
+    document.getElementById('price-'+t).style.display=t===tab?'block':'none';
+  });
+  document.querySelectorAll('.price-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function toggleArchive(){
+  document.getElementById('archiveSection').classList.toggle('open');
+}
+
+
+
+function openMaster(i){ showPage('about'); }
+
+// init
+function toggleYearPicker(){
+  const p=document.getElementById('calYearPicker');
+  if(p) p.style.display=p.style.display==='none'?'block':'none';
+  renderYearPicker();
+}
+
+function renderYearPicker(){
+  const g=document.getElementById('calYearMonthGrid');
+  const yl=document.getElementById('calYearLabel');
+  if(!g) return;
+  if(yl) yl.textContent=calYear;
+  const shortMonths=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  g.innerHTML=shortMonths.map((m,i)=>`
+    <button class="yr-month-btn${i===calMonth?' active-month':''}"
+      onclick="jumpToMonth(${i})">${m}</button>`).join('');
+}
+
+function jumpToMonth(m){
+  calMonth=m;
+  document.getElementById('calYearPicker').style.display='none';
+  renderCalendar();
+  syncCalDateInput();
+}
+
+function changeYear(dir){
+  calYear+=dir;
+  renderYearPicker();
+}
+
+function calJumpToDate(val){
+  if(!val) return;
+  const parts=val.split('-').map(Number);
+  calYear=parts[0]; calMonth=parts[1]-1;
+  selectedDay=parts[2];
+  document.getElementById('calYearPicker').style.display='none';
+  renderCalendar();
+}
+
+function syncCalDateInput(){
+  const inp=document.getElementById('calDateJump');
+  if(inp) inp.value=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(selectedDay||1).padStart(2,'0')}`;
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  setLang('en');
+  renderCalendar();
+  document.getElementById('priceValidDate').textContent=LANG['en'].price_valid;
+  document.getElementById('slotsDateTitle').innerHTML=`<em>${LANG['en'].select_date}</em>`;
+  selectDay(18);
+});
+
+
+/* ══════════════════════════════════════════════════
+   NEWS FEED
+══════════════════════════════════════════════════ */
+
+const NEWS_DATA = [
+  {
+    id:1, type:'promo', icon:'✦', isNew:true,
+    date:'18 Mar 2026',
+    title:{en:'Spring Glow — 20% off all colour services',
+           pl:'Spring Glow — 20% zniżki na koloryzację',
+           ru:'Spring Glow — скидка 20% на окрашивание'},
+    body:{en:'<p>Spring is here and we\'re celebrating with our biggest colour offer of the year. Book any colour service in March — balayage, full tint, highlights or glossing — and receive 20% off the listed price.</p><p>Valid for new and returning clients. Cannot be combined with other offers.</p>',
+          pl:'<p>Wiosna nadeszła i świętujemy największą promocją roku na koloryzację. Zarezerwuj dowolną usługę koloryzacyjną w marcu i otrzymaj 20% zniżki.</p>',
+          ru:'<p>Весна пришла, и мы отмечаем это лучшим предложением года на окрашивание. Запишитесь на любую услугу окрашивания в марте и получите скидку 20%.</p>'},
+    cta:{en:'Book Now', pl:'Zarezerwuj', ru:'Записаться'}, hasCta:true
+  },
+  {
+    id:2, type:'holiday', icon:'◷', isNew:true,
+    date:'15 Mar 2026',
+    title:{en:'Easter hours — 18 to 21 April',
+           pl:'Godziny wielkanocne — 18–21 kwietnia',
+           ru:'Пасхальные часы — 18–21 апреля'},
+    body:{en:'<p><strong>Good Friday 18 Apr</strong> — Closed<br><strong>Saturday 19 Apr</strong> — 09:00–14:00<br><strong>Easter Sunday 20 Apr</strong> — Closed<br><strong>Easter Monday 21 Apr</strong> — 10:00–16:00</p><p>Normal hours resume Tuesday 22 April. Book early!</p>',
+          pl:'<p><strong>Wielki Piątek 18 kwi</strong> — Zamknięte<br><strong>Sobota 19 kwi</strong> — 09:00–14:00<br><strong>Niedziela 20 kwi</strong> — Zamknięte<br><strong>Poniedziałek 21 kwi</strong> — 10:00–16:00</p>',
+          ru:'<p><strong>Страстная пятница 18 апр</strong> — Закрыто<br><strong>Суббота 19 апр</strong> — 09:00–14:00<br><strong>Воскресенье 20 апр</strong> — Закрыто<br><strong>Понедельник 21 апр</strong> — 10:00–16:00</p>'},
+    cta:null, hasCta:false
+  },
+  {
+    id:3, type:'team', icon:'◈', isNew:true,
+    date:'10 Mar 2026',
+    title:{en:'Welcome Sofia — our new nail artist',
+           pl:'Witamy Sofię — naszą nową artystkę paznokci',
+           ru:'Добро пожаловать, София — наш новый nail-художник'},
+    body:{en:'<p>We are delighted to welcome Sofia Marchetti to the Lumière family. Sofia brings six years of expertise in gel nail sculpture, intricate nail art, and luxury pedicure treatments.</p><p>Book Sofia\'s introductory appointment at a special welcome rate throughout April.</p>',
+          pl:'<p>Z wielką radością witamy Sofię Marchetti w rodzinie Lumière. Sofia posiada sześcioletnie doświadczenie w rzeźbieniu żelowym i zdobnictwie paznokci.</p>',
+          ru:'<p>Мы рады приветствовать Софию Марчетти в семье Lumière. София обладает шестилетним опытом в гель-скульптуре и nail-арте.</p>'},
+    cta:{en:'Book with Sofia', pl:'Zarezerwuj z Sofią', ru:'Записаться к Софии'}, hasCta:true
+  },
+  {
+    id:4, type:'promo', icon:'✦', isNew:false,
+    date:'1 Mar 2026',
+    title:{en:'Loyalty card — your 5th visit is on us',
+           pl:'Karta lojalnościowa — 5. wizyta gratis',
+           ru:'Карта лояльности — 5-й визит бесплатно'},
+    body:{en:'<p>Every visit earns a stamp on your loyalty card — collect five and your next service of equal or lesser value is completely free. Cards available at reception.</p>',
+          pl:'<p>Każda wizyta to pieczątka — zbierz pięć, a następna usługa o tej samej lub niższej wartości jest bezpłatna. Karty dostępne w recepcji.</p>',
+          ru:'<p>Каждый визит — отметка на карте лояльности. Соберите пять — следующая услуга той же или меньшей стоимости бесплатна.</p>'},
+    cta:null, hasCta:false
+  },
+  {
+    id:5, type:'news', icon:'◉', isNew:false,
+    date:'20 Feb 2026',
+    title:{en:'Online booking is now live',
+           pl:'Rezerwacja online już dostępna',
+           ru:'Онлайн-запись уже доступна'},
+    body:{en:'<p>Book any service directly from our website, 24 hours a day. Choose your master, pick a time, confirm — no phone call needed. Create a free account to save your details and book even faster next time.</p>',
+          pl:'<p>Zarezerwuj dowolną usługę bezpośrednio z naszej strony, 24 godziny na dobę. Wybierz mistrza, znajdź termin, potwierdź — bez dzwonienia.</p>',
+          ru:'<p>Записывайтесь на любую услугу прямо с нашего сайта, круглосуточно. Выберите мастера, найдите время, подтвердите — без звонков.</p>'},
+    cta:{en:'Book Now', pl:'Zarezerwuj', ru:'Записаться'}, hasCta:true
+  },
+  {
+    id:6, type:'team', icon:'◈', isNew:false,
+    date:'1 Feb 2026',
+    title:{en:'Farewell Natalia — thank you for everything',
+           pl:'Pożegnanie z Natalią — dziękujemy za wszystko',
+           ru:'Прощай, Наталия — спасибо за всё'},
+    body:{en:'<p>After four incredible years at Lumière, Natalia has decided to pursue a new adventure. She has been an integral part of our team and a favourite with so many clients. We thank her and wish her every success.</p>',
+          pl:'<p>Po czterech niesamowitych latach w Lumière, Natalia zdecydowała się na nową przygodę. Dziękujemy jej z całego serca i życzymy sukcesów.</p>',
+          ru:'<p>После четырёх невероятных лет в Lumière Наталия решила отправиться в новое путешествие. Мы благодарим её от всего сердца.</p>'},
+    cta:null, hasCta:false
+  },
+  /* ── ARCHIVED ITEMS (id 7+) ── */
+  {
+    id:7, type:'promo', icon:'✦', isNew:false,
+    date:'15 Jan 2026',
+    title:{en:'January Reset — 15% off lash & brow services',
+           pl:'Styczeń Reset — 15% zniżki na rzęsy i brwi',
+           ru:'Январь Reset — скидка 15% на ресницы и брови'},
+    body:{en:'<p>Start the new year fresh. Throughout January enjoy 15% off all lash and brow treatments — lash lifting, extensions, brow lamination and shaping.</p>',
+          pl:'<p>Zacznij nowy rok świeżo. Przez cały styczeń 15% zniżki na wszystkie zabiegi rzęs i brwi.</p>',
+          ru:'<p>Начните новый год свежо. В течение января скидка 15% на все процедуры для ресниц и бровей.</p>'},
+    cta:{en:'Book Now', pl:'Zarezerwuj', ru:'Записаться'}, hasCta:true
+  },
+  {
+    id:8, type:'holiday', icon:'◷', isNew:false,
+    date:'20 Dec 2025',
+    title:{en:'Christmas & New Year hours',
+           pl:'Godziny świąteczno-noworoczne',
+           ru:'Рождественские и новогодние часы'},
+    body:{en:'<p><strong>24 Dec</strong> — 09:00–14:00 &nbsp;<strong>25–26 Dec</strong> — Closed<br><strong>31 Dec</strong> — 09:00–15:00 &nbsp;<strong>1 Jan</strong> — Closed</p><p>Normal hours resume 2 January. Happy holidays from all of us at Lumière!</p>',
+          pl:'<p><strong>24 gru</strong> — 09:00–14:00 &nbsp;<strong>25–26 gru</strong> — Zamknięte<br><strong>31 gru</strong> — 09:00–15:00 &nbsp;<strong>1 sty</strong> — Zamknięte</p>',
+          ru:'<p><strong>24 дек</strong> — 09:00–14:00 &nbsp;<strong>25–26 дек</strong> — Закрыто<br><strong>31 дек</strong> — 09:00–15:00 &nbsp;<strong>1 янв</strong> — Закрыто</p>'},
+    cta:null, hasCta:false
+  },
+  {
+    id:9, type:'news', icon:'◉', isNew:false,
+    date:'1 Dec 2025',
+    title:{en:'We moved — new address on ul. Złota',
+           pl:'Przeprowadzka — nowy adres na ul. Złotej',
+           ru:'Мы переехали — новый адрес на ул. Злота'},
+    body:{en:'<p>Lumière has a beautiful new home. From 1 December we are located at ul. Złota 12, 00-001 Warszawa — just two minutes from Złote Tarasy. All bookings continue as normal. We look forward to welcoming you to the new space!</p>',
+          pl:'<p>Lumière ma piękny nowy dom. Od 1 grudnia jesteśmy przy ul. Złotej 12, 00-001 Warszawa — dwie minuty od Złotych Tarasów.</p>',
+          ru:'<p>У Lumière новый красивый дом. С 1 декабря мы находимся по адресу ул. Злота 12, Варшава — две минуты от Złote Tarasy.</p>'},
+    cta:null, hasCta:false
+  },
+  {
+    id:10, type:'team', icon:'◈', isNew:false,
+    date:'15 Nov 2025',
+    title:{en:'Elena is back from masterclass in Milan',
+           pl:'Elena wróciła z masterclass w Mediolanie',
+           ru:'Елена вернулась с мастер-класса в Милане'},
+    body:{en:'<p>Our nail artist Elena Petrov has returned from an intensive two-week nail sculpture masterclass in Milan. She brings back new techniques in bio-gel, 3D nail art and glass nail finishes. Book now to be among the first to experience the new styles.</p>',
+          pl:'<p>Nasza artystka paznokci Elena Petrov wróciła z intensywnego dwutygodniowego masterclass w Mediolanie. Przynosi nowe techniki bio-żelu, 3D i wykończeń glass nail.</p>',
+          ru:'<p>Наш nail-художник Елена Петрова вернулась с интенсивного двухнедельного мастер-класса в Милане. Новые техники: био-гель, 3D nail-арт, glass nail.</p>'},
+    cta:{en:'Book with Elena', pl:'Zarezerwuj z Eleną', ru:'Записаться к Елене'}, hasCta:true
+  },
+  {
+    id:11, type:'promo', icon:'✦', isNew:false,
+    date:'1 Oct 2025',
+    title:{en:'Autumn Refresh — free toning with every balayage',
+           pl:'Jesienne Odświeżenie — gratis toning przy każdym balayage',
+           ru:'Осеннее обновление — тонирование бесплатно к каждому балаяжу'},
+    body:{en:'<p>This October, every balayage appointment includes a complimentary toning treatment — helping lock in colour and add incredible shine. Offer valid throughout October. Book early, slots fill fast.</p>',
+          pl:'<p>W październiku każda wizyta balayage zawiera bezpłatny toning — wzmacnia kolor i dodaje niesamowitego połysku. Oferta ważna przez cały październik.</p>',
+          ru:'<p>В октябре каждая запись на балаяж включает бесплатное тонирование — закрепляет цвет и придаёт невероятный блеск.</p>'},
+    cta:{en:'Book Now', pl:'Zarezerwuj', ru:'Записаться'}, hasCta:true
+  },
+  {
+    id:12, type:'news', icon:'◉', isNew:false,
+    date:'1 Sep 2025',
+    title:{en:'Lumière turns 3 — thank you',
+           pl:'Lumière kończy 3 lata — dziękujemy',
+           ru:'Lumière исполняется 3 года — спасибо'},
+    body:{en:'<p>Three years ago we opened our doors with one treatment chair and a big dream. Today we have three masters, hundreds of loyal clients and a beautiful new studio. None of this would be possible without you.</p><p>Thank you for your trust, your referrals, and for choosing Lumière as your place of beauty.</p>',
+          pl:'<p>Trzy lata temu otworzyliśmy drzwi z jednym fotelem i wielkim marzeniem. Dziś mamy troje mistrzów, setki lojalnych klientek i piękne nowe studio. Żadne z tego nie byłoby możliwe bez Was.</p>',
+          ru:'<p>Три года назад мы открыли двери с одним креслом и большой мечтой. Сегодня у нас три мастера, сотни постоянных клиентов и красивая новая студия. Ничего из этого не было бы без вас.</p>'},
+    cta:null, hasCta:false
+  },
+];
+
+var NEWS_ACTIVE_LIMIT = 8; /* admin-configurable: how many items show in active feed */
+const NEWS_ICONS   = {promo:'✦', holiday:'◷', team:'◈', news:'◉'};
+const NEWS_TAG_LABELS = {
+  en:{promo:'Promotion', holiday:'Holiday Notice', team:'Team Update', news:'News'},
+  pl:{promo:'Promocja',  holiday:'Ogłoszenie',     team:'Zespół',      news:'Aktualności'},
+  ru:{promo:'Акция',     holiday:'Объявление',     team:'Команда',     news:'Новости'},
+};
+const NEWS_I18N = {
+  en:{nf_all:'All', nf_promo:'Promotions', nf_holiday:'Holidays', nf_team:'Team', nf_news:'News'},
+  pl:{nf_all:'Wszystko', nf_promo:'Promocje', nf_holiday:'Święta', nf_team:'Zespół', nf_news:'Nowości'},
+  ru:{nf_all:'Все', nf_promo:'Акции', nf_holiday:'Праздники', nf_team:'Команда', nf_news:'Новости'},
+};
+
+var newsOpen = false;
+var newsFilter = 'all';
+var newsRead = {};
+
+function buildNewsItem(n, l){
+  var isUnread = n.isNew && !newsRead[n.id];
+  return '<div class="news-item" onclick="openArticle('+n.id+')">'
+    + '<div class="news-item-icon news-icon-'+n.type+'">'+NEWS_ICONS[n.type]+'</div>'
+    + '<div class="news-item-body">'
+    + '<span class="news-item-tag tag-'+n.type+'">'+NEWS_TAG_LABELS[l][n.type]+'</span>'
+    + '<div class="news-item-title">'+n.title[l]+'</div>'
+    + '<div class="news-item-date">'+n.date+'</div>'
+    + '</div>'
+    + (isUnread ? '<div class="news-item-new"></div>' : '')
+    + '</div>';
+}
+
+function renderNewsList(){
+  var l = currentLang;
+  var all = NEWS_DATA.filter(function(n){
+    if(newsFilter !== 'all' && n.type !== newsFilter) return false;
+    if(newsSearchQuery){
+      var haystack = (n.title[l] + ' ' + (n.body[l]||'')).toLowerCase();
+      if(haystack.indexOf(newsSearchQuery) < 0) return false;
+    }
+    return true;
+  });
+
+  /* split into active (first N) and archived (the rest) */
+  var activeItems   = all.slice(0, NEWS_ACTIVE_LIMIT);
+  var archivedItems = all.slice(NEWS_ACTIVE_LIMIT);
+
+  var arcLabels = {en:'Older news', pl:'Starsze aktualności', ru:'Старые новости'};
+  var arcOf     = {en:'of', pl:'z', ru:'из'};
+
+  /* active list */
+  /* empty state */
+  if(all.length === 0){
+    document.getElementById('newsList').innerHTML =
+      '<div class="news-search-empty">No results for <em>\'' + newsSearchQuery + '\'</em></div>';
+    return;
+  }
+  var html = '<div class="news-active-count">'
+    + activeItems.length + ' ' + arcOf[l] + ' ' + all.length + ' '
+    + (l==='en'?'items':'') + '</div>';
+  html += activeItems.map(function(n){ return buildNewsItem(n, l); }).join('');
+
+  /* archive section */
+  if(archivedItems.length > 0){
+    var arcOpen = document.getElementById('newsArchiveList') && document.getElementById('newsArchiveList').classList.contains('open');
+    html += '<div class="news-archive-divider">'
+      + '<button class="news-archive-btn'+(arcOpen?' open':'')+'" onclick="toggleNewsArchive(this)">'
+      + '<span>'+arcLabels[l]+' ('+archivedItems.length+')</span>'
+      + '<span class="arc-chevron">▾</span>'
+      + '</button></div>';
+    html += '<div class="news-archive-list'+(arcOpen?' open':'')+'" id="newsArchiveList">'
+      + archivedItems.map(function(n){
+          return '<div class="news-archive-item" onclick="openArticle('+n.id+')">'
+            + '<div class="arc-item-dot '+n.type+'"></div>'
+            + '<div class="arc-item-title">'+n.title[l]+'</div>'
+            + '<div class="arc-item-date">'+n.date+'</div>'
+            + '</div>';
+        }).join('')
+      + '</div>';
+  }
+
+  document.getElementById('newsList').innerHTML = html;
+
+  /* update filter labels */
+  document.querySelectorAll('.news-filter-btn').forEach(function(btn){
+    var key = btn.getAttribute('data-i18n');
+    if(key && NEWS_I18N[l][key]) btn.textContent = NEWS_I18N[l][key];
+  });
+}
+
+function toggleNewsArchive(btn){
+  btn.classList.toggle('open');
+  var list = document.getElementById('newsArchiveList');
+  if(list) list.classList.toggle('open');
+}
+
+function updateNewsDot(){
+  var unread = NEWS_DATA.filter(function(n){ return n.isNew && !newsRead[n.id]; }).length;
+  var dot = document.getElementById('newsDot');
+  if(dot){ dot.textContent = unread; dot.style.display = unread > 0 ? 'flex' : 'none'; }
+}
+
+function toggleNews(){
+  newsOpen = !newsOpen;
+  var panel = document.getElementById('newsPanel');
+  if(newsOpen){
+    panel.classList.add('open');
+    renderNewsList();
+    /* reset scroll position and back-to-top on open */
+    setTimeout(function(){
+      var list = document.getElementById('newsList');
+      if(list) list.scrollTop = 0;
+      var backBtn = document.getElementById('newsBackTop');
+      if(backBtn) backBtn.classList.remove('visible');
+    }, 30);
+  } else {
+    panel.classList.remove('open');
+  }
+}
+
+function closeNews(){
+  newsOpen = false;
+  document.getElementById('newsPanel').classList.remove('open');
+}
+
+function filterNews(type, btn){
+  newsFilter = type;
+  /* clear search when switching category so results aren't confusing */
+  newsSearchQuery = '';
+  var inp = document.getElementById('newsSearchInput');
+  if(inp) inp.value = '';
+  var clearBtn = document.getElementById('newsSearchClear');
+  if(clearBtn) clearBtn.classList.remove('visible');
+  document.querySelectorAll('.news-filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderNewsList();
+}
+
+function openArticle(id){
+  var n = null;
+  for(var i=0;i<NEWS_DATA.length;i++){ if(NEWS_DATA[i].id===id){ n=NEWS_DATA[i]; break; } }
+  if(!n) return;
+  var l = currentLang;
+  newsRead[id] = true;
+  n.isNew = false;
+  updateNewsDot();
+  renderNewsList();
+  var artImg = document.getElementById('artImg');
+  artImg.className = 'news-article-img bg-'+n.type;
+  artImg.textContent = NEWS_ICONS[n.type];
+  var artTag = document.getElementById('artTag');
+  artTag.className = 'news-article-tag tag-'+n.type;
+  artTag.textContent = NEWS_TAG_LABELS[l][n.type];
+  document.getElementById('artTitle').textContent = n.title[l];
+  document.getElementById('artMeta').textContent = n.date;
+  document.getElementById('artText').innerHTML = n.body[l];
+  var ctaBtn = document.getElementById('artCta');
+  if(n.hasCta && n.cta){ ctaBtn.textContent = n.cta[l]; ctaBtn.style.display = 'inline-block'; }
+  else { ctaBtn.style.display = 'none'; }
+  document.getElementById('newsArticleBackdrop').classList.add('open');
+}
+
+function closeArticle(e){
+  if(e.target === document.getElementById('newsArticleBackdrop')) closeArticleBtn();
+}
+
+function closeArticleBtn(){
+  document.getElementById('newsArticleBackdrop').classList.remove('open');
+}
+
+/* re-render news labels when language switches */
+var _newsOrigSetLang = setLang;
+setLang = function(lang){
+  _newsOrigSetLang(lang);
+  if(newsOpen) renderNewsList();
+};
+
+/* ── NEWS SEARCH ── */
+var newsSearchQuery = '';
+
+function handleNewsSearch(val){
+  newsSearchQuery = val.trim().toLowerCase();
+  var clearBtn = document.getElementById('newsSearchClear');
+  if(clearBtn) clearBtn.classList.toggle('visible', newsSearchQuery.length > 0);
+  renderNewsList();
+}
+
+function clearNewsSearch(){
+  newsSearchQuery = '';
+  var inp = document.getElementById('newsSearchInput');
+  if(inp) inp.value = '';
+  var clearBtn = document.getElementById('newsSearchClear');
+  if(clearBtn) clearBtn.classList.remove('visible');
+  renderNewsList();
+  /* re-focus input for convenience */
+  if(inp) inp.focus();
+}
+
+/* ── NEWS SCROLL / BACK TO TOP ── */
+function handleNewsScroll(el){
+  var backBtn = document.getElementById('newsBackTop');
+  if(!backBtn) return;
+  /* show back-to-top once user scrolls past ~120px (past active items) */
+  backBtn.classList.toggle('visible', el.scrollTop > 120);
+}
+
+function newsScrollTop(){
+  var list = document.getElementById('newsList');
+  if(list) list.scrollTo({top: 0, behavior: 'smooth'});
+  /* collapse archive on scroll-to-top so panel resets cleanly */
+  var arcList = document.getElementById('newsArchiveList');
+  var arcBtn  = document.querySelector('.news-archive-btn');
+  if(arcList) arcList.classList.remove('open');
+  if(arcBtn)  arcBtn.classList.remove('open');
+  /* hide back-to-top immediately */
+  var backBtn = document.getElementById('newsBackTop');
+  if(backBtn) backBtn.classList.remove('visible');
+}
+
+document.addEventListener('DOMContentLoaded', function(){ updateNewsDot(); });
+</script>
+
+
+<!-- ══ SOCIAL DOCK (bottom-left) ══ -->
+<div class="social-dock" id="socialDock">
+  <div class="social-dock-label">Follow us</div>
+  <div class="social-dock-line"></div>
+
+  <!-- Instagram -->
+  <a class="social-dock-icon" href="https://instagram.com/umiere.salon" target="_blank" rel="noopener" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+    <div class="social-dock-tooltip">@lumiere.salon</div>
+  </a>
+
+  <!-- Facebook -->
+  <a class="social-dock-icon" href="https://facebook.com/umieresalonwarsaw" target="_blank" rel="noopener" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+    </svg>
+    <div class="social-dock-tooltip">Lumière Salon Warsaw</div>
+  </a>
+
+  <!-- TikTok -->
+  <a class="social-dock-icon" href="https://tiktok.com/@umiere.salon" target="_blank" rel="noopener" aria-label="TikTok">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+    </svg>
+    <div class="social-dock-tooltip">@umiere.salon</div>
+  </a>
+
+  <!-- Pinterest (optional beauty-relevant) -->
+  <a class="social-dock-icon" href="https://pinterest.com/umieresalon" target="_blank" rel="noopener" aria-label="Pinterest">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+    </svg>
+    <div class="social-dock-tooltip">lumieresalon</div>
+  </a>
+</div>
+
+<!-- ══ NEWS FEED WIDGET ══ -->
+<div class="news-bubble" id="newsBubble">
+
+  <!-- Panel -->
+  <div class="news-panel" id="newsPanel">
+    <div class="news-panel-header">
+      <div class="news-panel-title">Salon <em>News</em></div>
+      <button class="news-panel-close" onclick="closeNews()">×</button>
+    </div>
+
+    <!-- Search bar -->
+    <div class="news-search-row">
+      <span class="news-search-icon">⌕</span>
+      <input class="news-search-input" id="newsSearchInput" type="text"
+        placeholder="Search news..."
+        oninput="handleNewsSearch(this.value)">
+      <button class="news-search-clear" id="newsSearchClear" onclick="clearNewsSearch()">×</button>
+    </div>
+
+    <!-- Category filters -->
+    <div class="news-filter-row" id="newsFilterRow">
+      <button class="news-filter-btn active" onclick="filterNews('all',this)" data-i18n="nf_all">All</button>
+      <button class="news-filter-btn" onclick="filterNews('promo',this)" data-i18n="nf_promo">Promotions</button>
+      <button class="news-filter-btn" onclick="filterNews('holiday',this)" data-i18n="nf_holiday">Holidays</button>
+      <button class="news-filter-btn" onclick="filterNews('team',this)" data-i18n="nf_team">Team</button>
+      <button class="news-filter-btn" onclick="filterNews('news',this)" data-i18n="nf_news">News</button>
+    </div>
+
+    <!-- Scrollable list -->
+    <div class="news-list" id="newsList" onscroll="handleNewsScroll(this)"></div>
+
+    <!-- Back to top — shown after scrolling into archive -->
+    <button class="news-back-top" id="newsBackTop" onclick="newsScrollTop()">
+      <span class="news-back-top-arrow">↑</span>
+      <span data-i18n="news_back_top">Back to top</span>
+    </button>
+  </div>
+
+  <!-- Trigger button -->
+  <button class="news-trigger" onclick="toggleNews()" id="newsTrigger" aria-label="Salon News">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bookLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%"   stop-color="#f97316"/>
+          <stop offset="100%" stop-color="#ec4899"/>
+        </linearGradient>
+        <linearGradient id="bookRight" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%"   stop-color="#a855f7"/>
+          <stop offset="100%" stop-color="#3b82f6"/>
+        </linearGradient>
+        <linearGradient id="bookSpine" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%"   stop-color="#fbbf24"/>
+          <stop offset="100%" stop-color="#f59e0b"/>
+        </linearGradient>
+        <linearGradient id="bookLines" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.35"/>
+        </linearGradient>
+      </defs>
+      <!-- Left page -->
+      <path fill="url(#bookLeft)" d="M3 4.5C3 3.67 3.67 3 4.5 3H11v15.5c0 .28-.22.5-.5.5H4.5A1.5 1.5 0 0 1 3 17.5V4.5z"/>
+      <!-- Right page -->
+      <path fill="url(#bookRight)" d="M21 4.5C21 3.67 20.33 3 19.5 3H13v15.5c0 .28.22.5.5.5h6a1.5 1.5 0 0 0 1.5-1.5V4.5z"/>
+      <!-- Spine -->
+      <rect fill="url(#bookSpine)" x="11" y="3" width="2" height="16" rx="0.3"/>
+      <!-- Left page lines -->
+      <rect fill="url(#bookLines)" x="5"  y="6.5" width="4.5" height="1"   rx="0.4"/>
+      <rect fill="url(#bookLines)" x="5"  y="9"   width="5"   height="1"   rx="0.4"/>
+      <rect fill="url(#bookLines)" x="5"  y="11.5" width="3.5" height="1"  rx="0.4"/>
+      <rect fill="url(#bookLines)" x="5"  y="14"  width="4.5" height="1"   rx="0.4"/>
+      <!-- Right page lines -->
+      <rect fill="url(#bookLines)" x="13.5" y="6.5" width="4.5" height="1" rx="0.4"/>
+      <rect fill="url(#bookLines)" x="13.5" y="9"   width="5"   height="1" rx="0.4"/>
+      <rect fill="url(#bookLines)" x="13.5" y="11.5" width="3"  height="1" rx="0.4"/>
+      <rect fill="url(#bookLines)" x="13.5" y="14"  width="4.5" height="1" rx="0.4"/>
+      <!-- Page curve at bottom (open book feel) -->
+      <path fill="#000000" fill-opacity="0.12" d="M11 19 Q9 20 3 19.5 V18.5 Q9 19 11 18.5Z"/>
+      <path fill="#000000" fill-opacity="0.12" d="M13 19 Q15 20 21 19.5 V18.5 Q15 19 13 18.5Z"/>
+    </svg>
+    <div class="news-trigger-dot" id="newsDot">3</div>
+  </button>
+</div>
+
+<!-- Article detail modal -->
+<div class="news-article-backdrop" id="newsArticleBackdrop" onclick="closeArticle(event)">
+  <div class="news-article" id="newsArticle">
+    <button class="news-article-close" onclick="closeArticleBtn()">×</button>
+    <div class="news-article-img" id="artImg"></div>
+    <div class="news-article-body">
+      <span class="news-article-tag" id="artTag"></span>
+      <div class="news-article-title" id="artTitle"></div>
+      <div class="news-article-meta" id="artMeta"></div>
+      <div class="news-article-text" id="artText"></div>
+      <button class="news-cta" id="artCta" style="display:none;" onclick="closeArticleBtn();showPage('calendar')"></button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
